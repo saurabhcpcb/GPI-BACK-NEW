@@ -1,0 +1,66 @@
+{
+  "name": "gpi-express-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Plain JavaScript Express API for GPI Inspection Portal",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "start:dev": "node --watch src/server.js",
+    "check": "node scripts/check.js",
+    "test": "jest --runInBand",
+    "test:integration": "jest --runInBand --runTestsByPath test/mysql.integration.spec.js test/migration-adoption.integration.spec.js",
+    "db:migrate": "node database/migrate.js",
+    "db:migrate:deploy": "node database/migrate.js",
+    "db:seed": "node database/seed.js",
+    "db:seed:inspection-lookups": "node database/seed-inspection-lookups.js",
+    "db:seed:uat": "node database/seed-demo.js",
+    "db:seed:uat:snapshot": "node database/seed-uat-snapshot.js",
+    "format": "prettier --write \"src/**/*.js\" \"test/**/*.js\" \"database/**/*.js\"",
+    "db:migrate:status": "node database/migrate.js status"
+  },
+  "dependencies": {
+    "express": "5.2.1",
+    "cors": "2.8.6",
+    "multer": "2.4.0",
+    "jsonwebtoken": "9.0.3",
+    "bcryptjs": "3.0.3",
+    "class-transformer": "0.5.1",
+    "class-validator": "0.15.1",
+    "dotenv": "17.4.2",
+    "ioredis": "6.0.0",
+    "nodemailer": "10.2.1",
+    "reflect-metadata": "0.2.2",
+    "svg-captcha": "1.4.0",
+    "winston": "3.19.0",
+    "winston-daily-rotate-file": "5.0.0",
+    "sequelize": "^6.37.7",
+    "mysql2": "^3.14.0",
+    "umzug": "^3.8.2"
+  },
+  "devDependencies": {
+    "supertest": "7.3.1",
+    "jest": "30.5.2",
+    "prettier": "3.9.6"
+  },
+  "jest": {
+    "rootDir": ".",
+    "testRegex": ".*\\.spec\\.js$",
+    "testEnvironment": "node",
+    "moduleFileExtensions": [
+      "js",
+      "json",
+      "node"
+    ],
+    "transform": {},
+    "testPathIgnorePatterns": [
+      "/node_modules/"
+    ],
+    "setupFiles": [
+      "reflect-metadata"
+    ]
+  },
+  "type": "commonjs"
+}

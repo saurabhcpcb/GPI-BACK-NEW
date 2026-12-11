@@ -1,0 +1,2488 @@
+{
+  "version": 1,
+  "source": {
+    "serverId": "e8de730b-492e-11f1-9ede-00090ffe0001",
+    "schemaName": "gpi_new"
+  },
+  "tables": {
+    "userRole": [
+      {
+        "id": 1,
+        "roleName": "Admin",
+        "status": 1,
+        "createdAt": "2026-09-22T06:56:14.498Z",
+        "updatedAt": "2026-09-22T06:56:14.498Z"
+      },
+      {
+        "id": 2,
+        "roleName": "CPCB",
+        "status": 1,
+        "createdAt": "2026-09-22T06:56:14.513Z",
+        "updatedAt": "2026-09-22T06:56:14.513Z"
+      },
+      {
+        "id": 3,
+        "roleName": "SPCB",
+        "status": 1,
+        "createdAt": "2026-09-22T06:56:14.524Z",
+        "updatedAt": "2026-09-22T06:56:14.524Z"
+      },
+      {
+        "id": 4,
+        "roleName": "RD",
+        "status": 1,
+        "createdAt": "2026-09-22T06:56:14.533Z",
+        "updatedAt": "2026-09-22T06:56:14.533Z"
+      },
+      {
+        "id": 5,
+        "roleName": "NMCG",
+        "status": 1,
+        "createdAt": "2026-09-22T06:56:14.541Z",
+        "updatedAt": "2026-09-22T06:56:14.541Z"
+      },
+      {
+        "id": 6,
+        "roleName": "Institute",
+        "status": 1,
+        "createdAt": "2026-09-22T06:56:14.550Z",
+        "updatedAt": "2026-09-22T06:56:14.550Z"
+      },
+      {
+        "id": 7,
+        "roleName": "Sector",
+        "status": 1,
+        "createdAt": "2026-09-22T06:56:14.560Z",
+        "updatedAt": "2026-09-22T06:56:14.560Z"
+      }
+    ],
+    "state": [
+      {
+        "id": 1,
+        "name": "Uttarakhand",
+        "code": "UK"
+      },
+      {
+        "id": 2,
+        "name": "Uttar Pradesh",
+        "code": "UP"
+      },
+      {
+        "id": 3,
+        "name": "Bihar",
+        "code": "BR"
+      },
+      {
+        "id": 4,
+        "name": "West Bengal",
+        "code": "WB"
+      },
+      {
+        "id": 5,
+        "name": "Delhi",
+        "code": "DL"
+      },
+      {
+        "id": 6,
+        "name": "Jharkhand",
+        "code": "JH"
+      },
+      {
+        "id": 7,
+        "name": "Haryana",
+        "code": "HR"
+      },
+      {
+        "id": 8,
+        "name": "Madhya Pradesh",
+        "code": "MP"
+      }
+    ],
+    "district": [
+      {
+        "id": 1,
+        "name": "Dehradun",
+        "stateId": 1
+      },
+      {
+        "id": 2,
+        "name": "Haridwar",
+        "stateId": 1
+      },
+      {
+        "id": 3,
+        "name": "Nainital",
+        "stateId": 1
+      },
+      {
+        "id": 4,
+        "name": "Pauri Garhwal",
+        "stateId": 1
+      },
+      {
+        "id": 5,
+        "name": "Tehri Garhwal",
+        "stateId": 1
+      },
+      {
+        "id": 6,
+        "name": "Udham Singh Nagar",
+        "stateId": 1
+      },
+      {
+        "id": 7,
+        "name": "Uttarkashi",
+        "stateId": 1
+      },
+      {
+        "id": 8,
+        "name": "Chamoli",
+        "stateId": 1
+      },
+      {
+        "id": 9,
+        "name": "Rudraprayag",
+        "stateId": 1
+      },
+      {
+        "id": 10,
+        "name": "Almora",
+        "stateId": 1
+      },
+      {
+        "id": 11,
+        "name": "Bageshwar",
+        "stateId": 1
+      },
+      {
+        "id": 12,
+        "name": "Champawat",
+        "stateId": 1
+      },
+      {
+        "id": 13,
+        "name": "Pithoragarh",
+        "stateId": 1
+      },
+      {
+        "id": 14,
+        "name": "Agra",
+        "stateId": 2
+      },
+      {
+        "id": 15,
+        "name": "Aligarh",
+        "stateId": 2
+      },
+      {
+        "id": 16,
+        "name": "Ambedkar Nagar",
+        "stateId": 2
+      },
+      {
+        "id": 17,
+        "name": "Amethi",
+        "stateId": 2
+      },
+      {
+        "id": 18,
+        "name": "Amroha",
+        "stateId": 2
+      },
+      {
+        "id": 19,
+        "name": "Auraiya",
+        "stateId": 2
+      },
+      {
+        "id": 20,
+        "name": "Ayodhya",
+        "stateId": 2
+      },
+      {
+        "id": 21,
+        "name": "Azamgarh",
+        "stateId": 2
+      },
+      {
+        "id": 22,
+        "name": "Baghpat",
+        "stateId": 2
+      },
+      {
+        "id": 23,
+        "name": "Bahraich",
+        "stateId": 2
+      },
+      {
+        "id": 24,
+        "name": "Ballia",
+        "stateId": 2
+      },
+      {
+        "id": 25,
+        "name": "Balrampur",
+        "stateId": 2
+      },
+      {
+        "id": 26,
+        "name": "Banda",
+        "stateId": 2
+      },
+      {
+        "id": 27,
+        "name": "Barabanki",
+        "stateId": 2
+      },
+      {
+        "id": 28,
+        "name": "Bareilly",
+        "stateId": 2
+      },
+      {
+        "id": 29,
+        "name": "Basti",
+        "stateId": 2
+      },
+      {
+        "id": 30,
+        "name": "Bhadohi",
+        "stateId": 2
+      },
+      {
+        "id": 31,
+        "name": "Bijnor",
+        "stateId": 2
+      },
+      {
+        "id": 32,
+        "name": "Budaun",
+        "stateId": 2
+      },
+      {
+        "id": 33,
+        "name": "Bulandshahr",
+        "stateId": 2
+      },
+      {
+        "id": 34,
+        "name": "Chandauli",
+        "stateId": 2
+      },
+      {
+        "id": 35,
+        "name": "Chitrakoot",
+        "stateId": 2
+      },
+      {
+        "id": 36,
+        "name": "Deoria",
+        "stateId": 2
+      },
+      {
+        "id": 37,
+        "name": "Etah",
+        "stateId": 2
+      },
+      {
+        "id": 38,
+        "name": "Etawah",
+        "stateId": 2
+      },
+      {
+        "id": 39,
+        "name": "Farrukhabad",
+        "stateId": 2
+      },
+      {
+        "id": 40,
+        "name": "Fatehpur",
+        "stateId": 2
+      },
+      {
+        "id": 41,
+        "name": "Firozabad",
+        "stateId": 2
+      },
+      {
+        "id": 42,
+        "name": "Gautam Buddha Nagar",
+        "stateId": 2
+      },
+      {
+        "id": 43,
+        "name": "Ghaziabad",
+        "stateId": 2
+      },
+      {
+        "id": 44,
+        "name": "Ghazipur",
+        "stateId": 2
+      },
+      {
+        "id": 45,
+        "name": "Gonda",
+        "stateId": 2
+      },
+      {
+        "id": 46,
+        "name": "Gorakhpur",
+        "stateId": 2
+      },
+      {
+        "id": 47,
+        "name": "Hamirpur",
+        "stateId": 2
+      },
+      {
+        "id": 48,
+        "name": "Hapur",
+        "stateId": 2
+      },
+      {
+        "id": 49,
+        "name": "Hardoi",
+        "stateId": 2
+      },
+      {
+        "id": 50,
+        "name": "Hathras",
+        "stateId": 2
+      },
+      {
+        "id": 51,
+        "name": "Jalaun",
+        "stateId": 2
+      },
+      {
+        "id": 52,
+        "name": "Jaunpur",
+        "stateId": 2
+      },
+      {
+        "id": 53,
+        "name": "Jhansi",
+        "stateId": 2
+      },
+      {
+        "id": 54,
+        "name": "Kannauj",
+        "stateId": 2
+      },
+      {
+        "id": 55,
+        "name": "Kanpur Dehat",
+        "stateId": 2
+      },
+      {
+        "id": 56,
+        "name": "Kanpur Nagar",
+        "stateId": 2
+      },
+      {
+        "id": 57,
+        "name": "Kasganj",
+        "stateId": 2
+      },
+      {
+        "id": 58,
+        "name": "Kaushambi",
+        "stateId": 2
+      },
+      {
+        "id": 59,
+        "name": "Kheri",
+        "stateId": 2
+      },
+      {
+        "id": 60,
+        "name": "Kushinagar",
+        "stateId": 2
+      },
+      {
+        "id": 61,
+        "name": "Lalitpur",
+        "stateId": 2
+      },
+      {
+        "id": 62,
+        "name": "Lucknow",
+        "stateId": 2
+      },
+      {
+        "id": 63,
+        "name": "Maharajganj",
+        "stateId": 2
+      },
+      {
+        "id": 64,
+        "name": "Mahoba",
+        "stateId": 2
+      },
+      {
+        "id": 65,
+        "name": "Mainpuri",
+        "stateId": 2
+      },
+      {
+        "id": 66,
+        "name": "Mathura",
+        "stateId": 2
+      },
+      {
+        "id": 67,
+        "name": "Mau",
+        "stateId": 2
+      },
+      {
+        "id": 68,
+        "name": "Meerut",
+        "stateId": 2
+      },
+      {
+        "id": 69,
+        "name": "Mirzapur",
+        "stateId": 2
+      },
+      {
+        "id": 70,
+        "name": "Moradabad",
+        "stateId": 2
+      },
+      {
+        "id": 71,
+        "name": "Muzaffarnagar",
+        "stateId": 2
+      },
+      {
+        "id": 72,
+        "name": "Pilibhit",
+        "stateId": 2
+      },
+      {
+        "id": 73,
+        "name": "Pratapgarh",
+        "stateId": 2
+      },
+      {
+        "id": 74,
+        "name": "Prayagraj",
+        "stateId": 2
+      },
+      {
+        "id": 75,
+        "name": "Raebareli",
+        "stateId": 2
+      },
+      {
+        "id": 76,
+        "name": "Rampur",
+        "stateId": 2
+      },
+      {
+        "id": 77,
+        "name": "Saharanpur",
+        "stateId": 2
+      },
+      {
+        "id": 78,
+        "name": "Sambhal",
+        "stateId": 2
+      },
+      {
+        "id": 79,
+        "name": "Sant Kabir Nagar",
+        "stateId": 2
+      },
+      {
+        "id": 80,
+        "name": "Shahjahanpur",
+        "stateId": 2
+      },
+      {
+        "id": 81,
+        "name": "Shamli",
+        "stateId": 2
+      },
+      {
+        "id": 82,
+        "name": "Shravasti",
+        "stateId": 2
+      },
+      {
+        "id": 83,
+        "name": "Siddharthnagar",
+        "stateId": 2
+      },
+      {
+        "id": 84,
+        "name": "Sitapur",
+        "stateId": 2
+      },
+      {
+        "id": 85,
+        "name": "Sonbhadra",
+        "stateId": 2
+      },
+      {
+        "id": 86,
+        "name": "Sultanpur",
+        "stateId": 2
+      },
+      {
+        "id": 87,
+        "name": "Unnao",
+        "stateId": 2
+      },
+      {
+        "id": 88,
+        "name": "Varanasi",
+        "stateId": 2
+      },
+      {
+        "id": 89,
+        "name": "Araria",
+        "stateId": 3
+      },
+      {
+        "id": 90,
+        "name": "Arwal",
+        "stateId": 3
+      },
+      {
+        "id": 91,
+        "name": "Aurangabad",
+        "stateId": 3
+      },
+      {
+        "id": 92,
+        "name": "Banka",
+        "stateId": 3
+      },
+      {
+        "id": 93,
+        "name": "Begusarai",
+        "stateId": 3
+      },
+      {
+        "id": 94,
+        "name": "Bhagalpur",
+        "stateId": 3
+      },
+      {
+        "id": 95,
+        "name": "Bhojpur",
+        "stateId": 3
+      },
+      {
+        "id": 96,
+        "name": "Buxar",
+        "stateId": 3
+      },
+      {
+        "id": 97,
+        "name": "Darbhanga",
+        "stateId": 3
+      },
+      {
+        "id": 98,
+        "name": "East Champaran",
+        "stateId": 3
+      },
+      {
+        "id": 99,
+        "name": "Gaya",
+        "stateId": 3
+      },
+      {
+        "id": 100,
+        "name": "Gopalganj",
+        "stateId": 3
+      },
+      {
+        "id": 101,
+        "name": "Jamui",
+        "stateId": 3
+      },
+      {
+        "id": 102,
+        "name": "Jehanabad",
+        "stateId": 3
+      },
+      {
+        "id": 103,
+        "name": "Kaimur",
+        "stateId": 3
+      },
+      {
+        "id": 104,
+        "name": "Katihar",
+        "stateId": 3
+      },
+      {
+        "id": 105,
+        "name": "Khagaria",
+        "stateId": 3
+      },
+      {
+        "id": 106,
+        "name": "Kishanganj",
+        "stateId": 3
+      },
+      {
+        "id": 107,
+        "name": "Lakhisarai",
+        "stateId": 3
+      },
+      {
+        "id": 108,
+        "name": "Madhepura",
+        "stateId": 3
+      },
+      {
+        "id": 109,
+        "name": "Madhubani",
+        "stateId": 3
+      },
+      {
+        "id": 110,
+        "name": "Munger",
+        "stateId": 3
+      },
+      {
+        "id": 111,
+        "name": "Muzaffarpur",
+        "stateId": 3
+      },
+      {
+        "id": 112,
+        "name": "Nalanda",
+        "stateId": 3
+      },
+      {
+        "id": 113,
+        "name": "Nawada",
+        "stateId": 3
+      },
+      {
+        "id": 114,
+        "name": "Patna",
+        "stateId": 3
+      },
+      {
+        "id": 115,
+        "name": "Purnia",
+        "stateId": 3
+      },
+      {
+        "id": 116,
+        "name": "Rohtas",
+        "stateId": 3
+      },
+      {
+        "id": 117,
+        "name": "Saharsa",
+        "stateId": 3
+      },
+      {
+        "id": 118,
+        "name": "Samastipur",
+        "stateId": 3
+      },
+      {
+        "id": 119,
+        "name": "Saran",
+        "stateId": 3
+      },
+      {
+        "id": 120,
+        "name": "Sheikhpura",
+        "stateId": 3
+      },
+      {
+        "id": 121,
+        "name": "Sheohar",
+        "stateId": 3
+      },
+      {
+        "id": 122,
+        "name": "Sitamarhi",
+        "stateId": 3
+      },
+      {
+        "id": 123,
+        "name": "Siwan",
+        "stateId": 3
+      },
+      {
+        "id": 124,
+        "name": "Supaul",
+        "stateId": 3
+      },
+      {
+        "id": 125,
+        "name": "Vaishali",
+        "stateId": 3
+      },
+      {
+        "id": 126,
+        "name": "West Champaran",
+        "stateId": 3
+      },
+      {
+        "id": 127,
+        "name": "Alipurduar",
+        "stateId": 4
+      },
+      {
+        "id": 128,
+        "name": "Bankura",
+        "stateId": 4
+      },
+      {
+        "id": 129,
+        "name": "Birbhum",
+        "stateId": 4
+      },
+      {
+        "id": 130,
+        "name": "Cooch Behar",
+        "stateId": 4
+      },
+      {
+        "id": 131,
+        "name": "Dakshin Dinajpur",
+        "stateId": 4
+      },
+      {
+        "id": 132,
+        "name": "Darjeeling",
+        "stateId": 4
+      },
+      {
+        "id": 133,
+        "name": "Hooghly",
+        "stateId": 4
+      },
+      {
+        "id": 134,
+        "name": "Howrah",
+        "stateId": 4
+      },
+      {
+        "id": 135,
+        "name": "Jalpaiguri",
+        "stateId": 4
+      },
+      {
+        "id": 136,
+        "name": "Jhargram",
+        "stateId": 4
+      },
+      {
+        "id": 137,
+        "name": "Kalimpong",
+        "stateId": 4
+      },
+      {
+        "id": 138,
+        "name": "Kolkata",
+        "stateId": 4
+      },
+      {
+        "id": 139,
+        "name": "Malda",
+        "stateId": 4
+      },
+      {
+        "id": 140,
+        "name": "Murshidabad",
+        "stateId": 4
+      },
+      {
+        "id": 141,
+        "name": "Nadia",
+        "stateId": 4
+      },
+      {
+        "id": 142,
+        "name": "North 24 Parganas",
+        "stateId": 4
+      },
+      {
+        "id": 143,
+        "name": "Paschim Bardhaman",
+        "stateId": 4
+      },
+      {
+        "id": 144,
+        "name": "Paschim Medinipur",
+        "stateId": 4
+      },
+      {
+        "id": 145,
+        "name": "Purba Bardhaman",
+        "stateId": 4
+      },
+      {
+        "id": 146,
+        "name": "Purba Medinipur",
+        "stateId": 4
+      },
+      {
+        "id": 147,
+        "name": "Purulia",
+        "stateId": 4
+      },
+      {
+        "id": 148,
+        "name": "South 24 Parganas",
+        "stateId": 4
+      },
+      {
+        "id": 149,
+        "name": "Uttar Dinajpur",
+        "stateId": 4
+      },
+      {
+        "id": 150,
+        "name": "Central Delhi",
+        "stateId": 5
+      },
+      {
+        "id": 151,
+        "name": "East Delhi",
+        "stateId": 5
+      },
+      {
+        "id": 152,
+        "name": "New Delhi",
+        "stateId": 5
+      },
+      {
+        "id": 153,
+        "name": "North Delhi",
+        "stateId": 5
+      },
+      {
+        "id": 154,
+        "name": "North East Delhi",
+        "stateId": 5
+      },
+      {
+        "id": 155,
+        "name": "North West Delhi",
+        "stateId": 5
+      },
+      {
+        "id": 156,
+        "name": "Shahdara",
+        "stateId": 5
+      },
+      {
+        "id": 157,
+        "name": "South Delhi",
+        "stateId": 5
+      },
+      {
+        "id": 158,
+        "name": "South East Delhi",
+        "stateId": 5
+      },
+      {
+        "id": 159,
+        "name": "South West Delhi",
+        "stateId": 5
+      },
+      {
+        "id": 160,
+        "name": "West Delhi",
+        "stateId": 5
+      },
+      {
+        "id": 161,
+        "name": "Bokaro",
+        "stateId": 6
+      },
+      {
+        "id": 162,
+        "name": "Chatra",
+        "stateId": 6
+      },
+      {
+        "id": 163,
+        "name": "Deoghar",
+        "stateId": 6
+      },
+      {
+        "id": 164,
+        "name": "Dhanbad",
+        "stateId": 6
+      },
+      {
+        "id": 165,
+        "name": "Dumka",
+        "stateId": 6
+      },
+      {
+        "id": 166,
+        "name": "East Singhbhum",
+        "stateId": 6
+      },
+      {
+        "id": 167,
+        "name": "Garhwa",
+        "stateId": 6
+      },
+      {
+        "id": 168,
+        "name": "Giridih",
+        "stateId": 6
+      },
+      {
+        "id": 169,
+        "name": "Godda",
+        "stateId": 6
+      },
+      {
+        "id": 170,
+        "name": "Gumla",
+        "stateId": 6
+      },
+      {
+        "id": 171,
+        "name": "Hazaribagh",
+        "stateId": 6
+      },
+      {
+        "id": 172,
+        "name": "Jamtara",
+        "stateId": 6
+      },
+      {
+        "id": 173,
+        "name": "Khunti",
+        "stateId": 6
+      },
+      {
+        "id": 174,
+        "name": "Koderma",
+        "stateId": 6
+      },
+      {
+        "id": 175,
+        "name": "Latehar",
+        "stateId": 6
+      },
+      {
+        "id": 176,
+        "name": "Lohardaga",
+        "stateId": 6
+      },
+      {
+        "id": 177,
+        "name": "Pakur",
+        "stateId": 6
+      },
+      {
+        "id": 178,
+        "name": "Palamu",
+        "stateId": 6
+      },
+      {
+        "id": 179,
+        "name": "Ramgarh",
+        "stateId": 6
+      },
+      {
+        "id": 180,
+        "name": "Ranchi",
+        "stateId": 6
+      },
+      {
+        "id": 181,
+        "name": "Sahibganj",
+        "stateId": 6
+      },
+      {
+        "id": 182,
+        "name": "Seraikela Kharsawan",
+        "stateId": 6
+      },
+      {
+        "id": 183,
+        "name": "Simdega",
+        "stateId": 6
+      },
+      {
+        "id": 184,
+        "name": "West Singhbhum",
+        "stateId": 6
+      },
+      {
+        "id": 185,
+        "name": "Ambala",
+        "stateId": 7
+      },
+      {
+        "id": 186,
+        "name": "Bhiwani",
+        "stateId": 7
+      },
+      {
+        "id": 187,
+        "name": "Charkhi Dadri",
+        "stateId": 7
+      },
+      {
+        "id": 188,
+        "name": "Faridabad",
+        "stateId": 7
+      },
+      {
+        "id": 189,
+        "name": "Gurugram",
+        "stateId": 7
+      },
+      {
+        "id": 190,
+        "name": "Hisar",
+        "stateId": 7
+      },
+      {
+        "id": 191,
+        "name": "Jhajjar",
+        "stateId": 7
+      },
+      {
+        "id": 192,
+        "name": "Jind",
+        "stateId": 7
+      },
+      {
+        "id": 193,
+        "name": "Kaithal",
+        "stateId": 7
+      },
+      {
+        "id": 194,
+        "name": "Karnal",
+        "stateId": 7
+      },
+      {
+        "id": 195,
+        "name": "Kurukshetra",
+        "stateId": 7
+      },
+      {
+        "id": 196,
+        "name": "Mahendragarh",
+        "stateId": 7
+      },
+      {
+        "id": 197,
+        "name": "Nuh",
+        "stateId": 7
+      },
+      {
+        "id": 198,
+        "name": "Palwal",
+        "stateId": 7
+      },
+      {
+        "id": 199,
+        "name": "Panchkula",
+        "stateId": 7
+      },
+      {
+        "id": 200,
+        "name": "Panipat",
+        "stateId": 7
+      },
+      {
+        "id": 201,
+        "name": "Rewari",
+        "stateId": 7
+      },
+      {
+        "id": 202,
+        "name": "Rohtak",
+        "stateId": 7
+      },
+      {
+        "id": 203,
+        "name": "Sirsa",
+        "stateId": 7
+      },
+      {
+        "id": 204,
+        "name": "Sonipat",
+        "stateId": 7
+      },
+      {
+        "id": 205,
+        "name": "Yamunanagar",
+        "stateId": 7
+      },
+      {
+        "id": 206,
+        "name": "Bhopal",
+        "stateId": 8
+      },
+      {
+        "id": 207,
+        "name": "Gwalior",
+        "stateId": 8
+      },
+      {
+        "id": 208,
+        "name": "Indore",
+        "stateId": 8
+      },
+      {
+        "id": 209,
+        "name": "Jabalpur",
+        "stateId": 8
+      },
+      {
+        "id": 210,
+        "name": "Rewa",
+        "stateId": 8
+      },
+      {
+        "id": 211,
+        "name": "Sagar",
+        "stateId": 8
+      },
+      {
+        "id": 212,
+        "name": "Satna",
+        "stateId": 8
+      },
+      {
+        "id": 213,
+        "name": "Ujjain",
+        "stateId": 8
+      }
+    ],
+    "sector": [
+      {
+        "id": 1,
+        "name": "Pulp & Paper",
+        "status": 1,
+        "createdAt": "2026-09-23T06:20:26.388Z",
+        "updatedAt": "2026-09-23T06:20:26.388Z"
+      },
+      {
+        "id": 2,
+        "name": "Distillery",
+        "status": 1,
+        "createdAt": "2026-09-23T06:20:26.398Z",
+        "updatedAt": "2026-09-23T06:20:26.398Z"
+      },
+      {
+        "id": 3,
+        "name": "Tannery",
+        "status": 1,
+        "createdAt": "2026-09-23T06:20:26.407Z",
+        "updatedAt": "2026-09-23T06:20:26.407Z"
+      },
+      {
+        "id": 4,
+        "name": "Sugar",
+        "status": 1,
+        "createdAt": "2026-09-23T06:20:26.418Z",
+        "updatedAt": "2026-09-23T06:20:26.418Z"
+      },
+      {
+        "id": 5,
+        "name": "Textile",
+        "status": 1,
+        "createdAt": "2026-09-23T06:20:26.427Z",
+        "updatedAt": "2026-09-23T06:20:26.427Z"
+      },
+      {
+        "id": 6,
+        "name": "Chemical",
+        "status": 1,
+        "createdAt": "2026-09-23T06:20:26.436Z",
+        "updatedAt": "2026-09-23T06:20:26.436Z"
+      },
+      {
+        "id": 7,
+        "name": "Pharmaceutical",
+        "status": 1,
+        "createdAt": "2026-09-23T06:20:26.448Z",
+        "updatedAt": "2026-09-23T06:20:26.448Z"
+      },
+      {
+        "id": 8,
+        "name": "Food & Dairy",
+        "status": 1,
+        "createdAt": "2026-09-23T06:20:26.458Z",
+        "updatedAt": "2026-09-23T06:20:26.458Z"
+      },
+      {
+        "id": 9,
+        "name": "Slaughter House",
+        "status": 1,
+        "createdAt": "2026-09-23T06:20:26.467Z",
+        "updatedAt": "2026-09-23T06:20:26.467Z"
+      },
+      {
+        "id": 10,
+        "name": "Thermal Power Plant",
+        "status": 1,
+        "createdAt": "2026-09-23T06:20:26.475Z",
+        "updatedAt": "2026-09-23T06:20:26.475Z"
+      },
+      {
+        "id": 11,
+        "name": "Demo Inspection Sector",
+        "status": 1,
+        "createdAt": "2026-11-05T09:14:05.189Z",
+        "updatedAt": "2026-11-05T09:14:05.189Z"
+      }
+    ],
+    "tributary": [
+      {
+        "id": 1,
+        "name": "Ganga Main Stem",
+        "status": 1,
+        "createdAt": "2026-09-23T06:20:26.226Z",
+        "updatedAt": "2026-09-23T06:20:26.226Z"
+      },
+      {
+        "id": 2,
+        "name": "Yamuna",
+        "status": 1,
+        "createdAt": "2026-09-23T06:20:26.237Z",
+        "updatedAt": "2026-09-23T06:20:26.237Z"
+      },
+      {
+        "id": 3,
+        "name": "Ramganga",
+        "status": 1,
+        "createdAt": "2026-09-23T06:20:26.249Z",
+        "updatedAt": "2026-09-23T06:20:26.249Z"
+      },
+      {
+        "id": 4,
+        "name": "Kali East",
+        "status": 1,
+        "createdAt": "2026-09-23T06:20:26.258Z",
+        "updatedAt": "2026-09-23T06:20:26.258Z"
+      },
+      {
+        "id": 5,
+        "name": "Ghaghra",
+        "status": 1,
+        "createdAt": "2026-09-23T06:20:26.268Z",
+        "updatedAt": "2026-09-23T06:20:26.268Z"
+      },
+      {
+        "id": 6,
+        "name": "Gandak",
+        "status": 1,
+        "createdAt": "2026-09-23T06:20:26.277Z",
+        "updatedAt": "2026-09-23T06:20:26.277Z"
+      },
+      {
+        "id": 7,
+        "name": "Kosi",
+        "status": 1,
+        "createdAt": "2026-09-23T06:20:26.285Z",
+        "updatedAt": "2026-09-23T06:20:26.285Z"
+      },
+      {
+        "id": 8,
+        "name": "Sone",
+        "status": 1,
+        "createdAt": "2026-09-23T06:20:26.293Z",
+        "updatedAt": "2026-09-23T06:20:26.293Z"
+      },
+      {
+        "id": 9,
+        "name": "Damodar",
+        "status": 1,
+        "createdAt": "2026-09-23T06:20:26.302Z",
+        "updatedAt": "2026-09-23T06:20:26.302Z"
+      },
+      {
+        "id": 10,
+        "name": "Chambal",
+        "status": 1,
+        "createdAt": "2026-09-23T06:20:26.310Z",
+        "updatedAt": "2026-09-23T06:20:26.310Z"
+      },
+      {
+        "id": 11,
+        "name": "Betiwa",
+        "status": 1,
+        "createdAt": "2026-09-23T06:20:26.319Z",
+        "updatedAt": "2026-09-23T06:20:26.319Z"
+      },
+      {
+        "id": 12,
+        "name": "Ken",
+        "status": 1,
+        "createdAt": "2026-09-23T06:20:26.328Z",
+        "updatedAt": "2026-09-23T06:20:26.328Z"
+      },
+      {
+        "id": 13,
+        "name": "Hindan",
+        "status": 1,
+        "createdAt": "2026-09-23T06:20:26.338Z",
+        "updatedAt": "2026-09-23T06:20:26.338Z"
+      }
+    ],
+    "operationalStatus": [
+      {
+        "id": 1,
+        "name": "Operational",
+        "code": "OPERATIONAL",
+        "status": 1,
+        "createdAt": "2026-09-23T06:20:26.348Z",
+        "updatedAt": "2026-09-23T06:20:26.348Z"
+      },
+      {
+        "id": 2,
+        "name": "Non-Operational",
+        "code": "NON_OPERATIONAL",
+        "status": 1,
+        "createdAt": "2026-09-23T06:20:26.360Z",
+        "updatedAt": "2026-09-23T06:20:26.360Z"
+      },
+      {
+        "id": 3,
+        "name": "Temporarily Closed",
+        "code": "TEMPORARILY_CLOSED",
+        "status": 1,
+        "createdAt": "2026-09-23T06:20:26.369Z",
+        "updatedAt": "2026-09-23T06:20:26.369Z"
+      },
+      {
+        "id": 4,
+        "name": "Permanently Closed",
+        "code": "PERMANENTLY_CLOSED",
+        "status": 1,
+        "createdAt": "2026-09-23T06:20:26.378Z",
+        "updatedAt": "2026-09-23T06:20:26.378Z"
+      }
+    ],
+    "institute": [
+      {
+        "id": 1,
+        "name": "Demo Inspection Institute",
+        "email": "institute.office@gpi.example",
+        "address": "Demo Office, Kanpur Nagar, Uttar Pradesh",
+        "state": "2",
+        "district": "56",
+        "pincode": "208001",
+        "status": 1,
+        "createdAt": "2026-11-05T09:14:05.165Z",
+        "updatedAt": "2026-11-05T09:14:05.165Z"
+      }
+    ],
+    "spcb": [
+      {
+        "id": 1,
+        "name": "Demo SPCB",
+        "email": "spcb.office@gpi.example",
+        "address": "Demo Office, Kanpur Nagar, Uttar Pradesh",
+        "state": "2",
+        "contactNo": "9000000100",
+        "status": 1,
+        "createdAt": "2026-11-05T09:14:05.188Z",
+        "updatedAt": "2026-11-05T09:14:05.188Z"
+      }
+    ],
+    "user": [
+      {
+        "id": 1,
+        "fName": "CPCB",
+        "lName": "Admin",
+        "email": "cpcb.it@gov.in",
+        "mobile": "9651044338",
+        "userRoleId": 1,
+        "status": 1,
+        "createdAt": "2026-09-22T06:56:14.632Z",
+        "updatedAt": "2026-09-23T06:02:07.947Z"
+      },
+      {
+        "id": 17,
+        "fName": "Demo",
+        "lName": "Admin",
+        "email": "admin.demo@gpi.example",
+        "mobile": "9000000001",
+        "userRoleId": 1,
+        "status": 1,
+        "createdAt": "2026-11-05T09:14:05.231Z",
+        "updatedAt": "2026-11-05T09:14:05.231Z"
+      },
+      {
+        "id": 18,
+        "fName": "Demo",
+        "lName": "CPCB",
+        "email": "cpcb.demo@gpi.example",
+        "mobile": "9000000002",
+        "userRoleId": 2,
+        "status": 1,
+        "createdAt": "2026-11-05T09:14:05.250Z",
+        "updatedAt": "2026-11-05T09:14:05.250Z"
+      },
+      {
+        "id": 19,
+        "fName": "Demo",
+        "lName": "SPCB",
+        "email": "spcb.demo@gpi.example",
+        "mobile": "9000000003",
+        "userRoleId": 3,
+        "status": 1,
+        "createdAt": "2026-11-05T09:14:05.253Z",
+        "updatedAt": "2026-11-05T09:14:05.253Z"
+      },
+      {
+        "id": 20,
+        "fName": "Demo",
+        "lName": "RD",
+        "email": "rd.demo@gpi.example",
+        "mobile": "9000000004",
+        "userRoleId": 4,
+        "status": 1,
+        "createdAt": "2026-11-05T09:14:05.257Z",
+        "updatedAt": "2026-11-05T09:14:05.257Z"
+      },
+      {
+        "id": 21,
+        "fName": "Demo",
+        "lName": "NMCG",
+        "email": "nmcg.demo@gpi.example",
+        "mobile": "9000000005",
+        "userRoleId": 5,
+        "status": 1,
+        "createdAt": "2026-11-05T09:14:05.260Z",
+        "updatedAt": "2026-11-05T09:14:05.260Z"
+      },
+      {
+        "id": 22,
+        "fName": "Demo",
+        "lName": "Institute",
+        "email": "institute.demo@gpi.example",
+        "mobile": "9000000006",
+        "userRoleId": 6,
+        "status": 1,
+        "createdAt": "2026-11-05T09:14:05.263Z",
+        "updatedAt": "2026-11-05T09:14:05.263Z"
+      },
+      {
+        "id": 23,
+        "fName": "Demo",
+        "lName": "Sector",
+        "email": "sector.demo@gpi.example",
+        "mobile": "9000000007",
+        "userRoleId": 7,
+        "status": 1,
+        "createdAt": "2026-11-05T09:14:05.266Z",
+        "updatedAt": "2026-11-05T09:14:05.266Z"
+      }
+    ],
+    "userDetail": [
+      {
+        "id": 1,
+        "userId": 1,
+        "designation": "Administrator",
+        "createdBy": 1,
+        "updatedBy": null,
+        "instituteName": null,
+        "instituteId": null,
+        "spcbId": null,
+        "sectorId": null,
+        "state": "Delhi",
+        "district": "Central Delhi",
+        "address": "Updated Address Line 1",
+        "pincode": "110001",
+        "createdAt": "2026-09-22T06:56:14.646Z",
+        "updatedAt": "2026-09-23T05:58:12.143Z"
+      },
+      {
+        "id": 17,
+        "userId": 17,
+        "designation": "Admin Demo Officer",
+        "createdBy": null,
+        "updatedBy": null,
+        "instituteName": null,
+        "instituteId": null,
+        "spcbId": null,
+        "sectorId": null,
+        "state": "2",
+        "district": "56",
+        "address": "Demo Office, Kanpur Nagar, Uttar Pradesh",
+        "pincode": "208001",
+        "createdAt": "2026-11-05T09:14:05.235Z",
+        "updatedAt": "2026-11-05T09:14:05.235Z"
+      },
+      {
+        "id": 18,
+        "userId": 18,
+        "designation": "CPCB Demo Officer",
+        "createdBy": null,
+        "updatedBy": null,
+        "instituteName": null,
+        "instituteId": null,
+        "spcbId": null,
+        "sectorId": null,
+        "state": "2",
+        "district": "56",
+        "address": "Demo Office, Kanpur Nagar, Uttar Pradesh",
+        "pincode": "208001",
+        "createdAt": "2026-11-05T09:14:05.251Z",
+        "updatedAt": "2026-11-05T09:14:05.251Z"
+      },
+      {
+        "id": 19,
+        "userId": 19,
+        "designation": "SPCB Demo Officer",
+        "createdBy": null,
+        "updatedBy": null,
+        "instituteName": null,
+        "instituteId": null,
+        "spcbId": 1,
+        "sectorId": null,
+        "state": "2",
+        "district": "56",
+        "address": "Demo Office, Kanpur Nagar, Uttar Pradesh",
+        "pincode": "208001",
+        "createdAt": "2026-11-05T09:14:05.254Z",
+        "updatedAt": "2026-11-05T09:14:05.254Z"
+      },
+      {
+        "id": 20,
+        "userId": 20,
+        "designation": "RD Demo Officer",
+        "createdBy": null,
+        "updatedBy": null,
+        "instituteName": null,
+        "instituteId": null,
+        "spcbId": null,
+        "sectorId": null,
+        "state": "2",
+        "district": "56",
+        "address": "Demo Office, Kanpur Nagar, Uttar Pradesh",
+        "pincode": "208001",
+        "createdAt": "2026-11-05T09:14:05.257Z",
+        "updatedAt": "2026-11-05T09:14:05.257Z"
+      },
+      {
+        "id": 21,
+        "userId": 21,
+        "designation": "NMCG Demo Officer",
+        "createdBy": null,
+        "updatedBy": null,
+        "instituteName": null,
+        "instituteId": null,
+        "spcbId": null,
+        "sectorId": null,
+        "state": "2",
+        "district": "56",
+        "address": "Demo Office, Kanpur Nagar, Uttar Pradesh",
+        "pincode": "208001",
+        "createdAt": "2026-11-05T09:14:05.260Z",
+        "updatedAt": "2026-11-05T09:14:05.260Z"
+      },
+      {
+        "id": 22,
+        "userId": 22,
+        "designation": "Institute Demo Officer",
+        "createdBy": null,
+        "updatedBy": null,
+        "instituteName": "Demo Inspection Institute",
+        "instituteId": 1,
+        "spcbId": null,
+        "sectorId": null,
+        "state": "2",
+        "district": "56",
+        "address": "Demo Office, Kanpur Nagar, Uttar Pradesh",
+        "pincode": "208001",
+        "createdAt": "2026-11-05T09:14:05.264Z",
+        "updatedAt": "2026-11-05T09:14:05.264Z"
+      },
+      {
+        "id": 23,
+        "userId": 23,
+        "designation": "Sector Demo Officer",
+        "createdBy": null,
+        "updatedBy": null,
+        "instituteName": null,
+        "instituteId": null,
+        "spcbId": null,
+        "sectorId": 11,
+        "state": "2",
+        "district": "56",
+        "address": "Demo Office, Kanpur Nagar, Uttar Pradesh",
+        "pincode": "208001",
+        "createdAt": "2026-11-05T09:14:05.267Z",
+        "updatedAt": "2026-11-05T09:14:05.267Z"
+      }
+    ],
+    "industry": [
+      {
+        "id": 1,
+        "name": "Demo Admin Industry, Kanpur Nagar, Uttar Pradesh",
+        "unitCode": "DEMO-GPI-ADMIN-001",
+        "state": "2",
+        "district": "56",
+        "regionalOffice": "Kanpur",
+        "sectorId": 1,
+        "operationalStatus": "OPERATIONAL",
+        "allocatedToId": 22,
+        "allocatedInstituteId": 1,
+        "tributary": "Ganga Main Stem",
+        "status": 1,
+        "createdAt": "2026-11-05T09:14:05.247Z",
+        "updatedAt": "2026-11-05T10:41:00.439Z"
+      },
+      {
+        "id": 2,
+        "name": "Demo CPCB Industry, Kanpur Nagar, Uttar Pradesh",
+        "unitCode": "DEMO-GPI-CPCB-001",
+        "state": "2",
+        "district": "56",
+        "regionalOffice": "Kanpur",
+        "sectorId": 1,
+        "operationalStatus": "OPERATIONAL",
+        "allocatedToId": 22,
+        "allocatedInstituteId": 1,
+        "tributary": "Ganga Main Stem",
+        "status": 1,
+        "createdAt": "2026-11-05T09:14:05.252Z",
+        "updatedAt": "2026-11-05T10:41:00.454Z"
+      },
+      {
+        "id": 3,
+        "name": "Demo SPCB Industry, Kanpur Nagar, Uttar Pradesh",
+        "unitCode": "DEMO-GPI-SPCB-001",
+        "state": "2",
+        "district": "56",
+        "regionalOffice": "Kanpur",
+        "sectorId": 2,
+        "operationalStatus": "OPERATIONAL",
+        "allocatedToId": 22,
+        "allocatedInstituteId": 1,
+        "tributary": "Ganga Main Stem",
+        "status": 1,
+        "createdAt": "2026-11-05T09:14:05.255Z",
+        "updatedAt": "2026-11-05T10:41:00.457Z"
+      },
+      {
+        "id": 4,
+        "name": "Demo RD Industry, Kanpur Nagar, Uttar Pradesh",
+        "unitCode": "DEMO-GPI-RD-001",
+        "state": "2",
+        "district": "56",
+        "regionalOffice": "Kanpur",
+        "sectorId": 3,
+        "operationalStatus": "OPERATIONAL",
+        "allocatedToId": 22,
+        "allocatedInstituteId": 1,
+        "tributary": "Ganga Main Stem",
+        "status": 1,
+        "createdAt": "2026-11-05T09:14:05.258Z",
+        "updatedAt": "2026-11-05T10:41:00.459Z"
+      },
+      {
+        "id": 5,
+        "name": "Demo NMCG Industry, Kanpur Nagar, Uttar Pradesh",
+        "unitCode": "DEMO-GPI-NMCG-001",
+        "state": "3",
+        "district": "59",
+        "regionalOffice": "Rudrapur",
+        "sectorId": 3,
+        "operationalStatus": "OPERATIONAL",
+        "allocatedToId": 22,
+        "allocatedInstituteId": 1,
+        "tributary": "Ganga Main Stem",
+        "status": 1,
+        "createdAt": "2026-11-05T09:14:05.261Z",
+        "updatedAt": "2026-11-05T10:41:00.461Z"
+      },
+      {
+        "id": 6,
+        "name": "Demo Institute Industry, Kanpur Nagar, Uttar Pradesh",
+        "unitCode": "DEMO-GPI-INSTITUTE-001",
+        "state": "2",
+        "district": "56",
+        "regionalOffice": "Kanpur",
+        "sectorId": 3,
+        "operationalStatus": "OPERATIONAL",
+        "allocatedToId": 22,
+        "allocatedInstituteId": 1,
+        "tributary": "Ganga Main Stem",
+        "status": 1,
+        "createdAt": "2026-11-05T09:14:05.264Z",
+        "updatedAt": "2026-11-05T09:14:05.264Z"
+      },
+      {
+        "id": 7,
+        "name": "Demo Sector Industry, Kanpur Nagar, Uttar Pradesh",
+        "unitCode": "DEMO-GPI-SECTOR-001",
+        "state": "2",
+        "district": "56",
+        "regionalOffice": "Kanpur",
+        "sectorId": 5,
+        "operationalStatus": "OPERATIONAL",
+        "allocatedToId": 22,
+        "allocatedInstituteId": 1,
+        "tributary": "Ganga Main Stem",
+        "status": 1,
+        "createdAt": "2026-11-05T09:14:05.268Z",
+        "updatedAt": "2026-11-05T10:41:00.465Z"
+      },
+      {
+        "id": 9,
+        "name": "Demo Pending Industry, Uttarakhand",
+        "unitCode": "DEMO-GPI-STATE-1-DRAFT",
+        "state": "1",
+        "district": "1",
+        "regionalOffice": "Demo RO - Uttarakhand",
+        "sectorId": 5,
+        "operationalStatus": "OPERATIONAL",
+        "allocatedToId": 22,
+        "allocatedInstituteId": 1,
+        "tributary": null,
+        "status": 1,
+        "createdAt": "2026-11-11T09:07:04.017Z",
+        "updatedAt": "2026-11-11T09:07:04.017Z"
+      },
+      {
+        "id": 10,
+        "name": "Demo Completed Industry, Uttarakhand",
+        "unitCode": "DEMO-GPI-STATE-1-SUBMITTED",
+        "state": "1",
+        "district": "1",
+        "regionalOffice": "Demo RO - Uttarakhand",
+        "sectorId": 8,
+        "operationalStatus": "OPERATIONAL",
+        "allocatedToId": 22,
+        "allocatedInstituteId": 1,
+        "tributary": null,
+        "status": 1,
+        "createdAt": "2026-11-11T09:07:04.031Z",
+        "updatedAt": "2026-11-11T09:07:04.031Z"
+      },
+      {
+        "id": 11,
+        "name": "Demo Pending Industry, Uttar Pradesh",
+        "unitCode": "DEMO-GPI-STATE-2-DRAFT",
+        "state": "2",
+        "district": "14",
+        "regionalOffice": "Demo RO - Uttar Pradesh",
+        "sectorId": 11,
+        "operationalStatus": "OPERATIONAL",
+        "allocatedToId": 22,
+        "allocatedInstituteId": 1,
+        "tributary": null,
+        "status": 1,
+        "createdAt": "2026-11-11T09:07:04.041Z",
+        "updatedAt": "2026-11-11T09:07:04.041Z"
+      },
+      {
+        "id": 12,
+        "name": "Demo Completed Industry, Uttar Pradesh",
+        "unitCode": "DEMO-GPI-STATE-2-SUBMITTED",
+        "state": "2",
+        "district": "14",
+        "regionalOffice": "Demo RO - Uttar Pradesh",
+        "sectorId": 11,
+        "operationalStatus": "OPERATIONAL",
+        "allocatedToId": 22,
+        "allocatedInstituteId": 1,
+        "tributary": null,
+        "status": 1,
+        "createdAt": "2026-11-11T09:07:04.048Z",
+        "updatedAt": "2026-11-11T09:07:04.048Z"
+      },
+      {
+        "id": 13,
+        "name": "Demo Pending Industry, Bihar",
+        "unitCode": "DEMO-GPI-STATE-3-DRAFT",
+        "state": "3",
+        "district": "89",
+        "regionalOffice": "Demo RO - Bihar",
+        "sectorId": 11,
+        "operationalStatus": "OPERATIONAL",
+        "allocatedToId": 22,
+        "allocatedInstituteId": 1,
+        "tributary": null,
+        "status": 1,
+        "createdAt": "2026-11-11T09:07:04.055Z",
+        "updatedAt": "2026-11-11T09:07:04.055Z"
+      },
+      {
+        "id": 14,
+        "name": "Demo Completed Industry, Bihar",
+        "unitCode": "DEMO-GPI-STATE-3-SUBMITTED",
+        "state": "3",
+        "district": "89",
+        "regionalOffice": "Demo RO - Bihar",
+        "sectorId": 11,
+        "operationalStatus": "OPERATIONAL",
+        "allocatedToId": 22,
+        "allocatedInstituteId": 1,
+        "tributary": null,
+        "status": 1,
+        "createdAt": "2026-11-11T09:07:04.061Z",
+        "updatedAt": "2026-11-11T09:07:04.061Z"
+      },
+      {
+        "id": 15,
+        "name": "Demo Pending Industry, West Bengal",
+        "unitCode": "DEMO-GPI-STATE-4-DRAFT",
+        "state": "4",
+        "district": "127",
+        "regionalOffice": "Demo RO - West Bengal",
+        "sectorId": 11,
+        "operationalStatus": "OPERATIONAL",
+        "allocatedToId": 22,
+        "allocatedInstituteId": 1,
+        "tributary": null,
+        "status": 1,
+        "createdAt": "2026-11-11T09:07:04.067Z",
+        "updatedAt": "2026-11-11T09:07:04.067Z"
+      },
+      {
+        "id": 16,
+        "name": "Demo Completed Industry, West Bengal",
+        "unitCode": "DEMO-GPI-STATE-4-SUBMITTED",
+        "state": "4",
+        "district": "127",
+        "regionalOffice": "Demo RO - West Bengal",
+        "sectorId": 11,
+        "operationalStatus": "OPERATIONAL",
+        "allocatedToId": 22,
+        "allocatedInstituteId": 1,
+        "tributary": null,
+        "status": 1,
+        "createdAt": "2026-11-11T09:07:04.073Z",
+        "updatedAt": "2026-11-11T09:07:04.073Z"
+      },
+      {
+        "id": 17,
+        "name": "Demo Pending Industry, Delhi",
+        "unitCode": "DEMO-GPI-STATE-5-DRAFT",
+        "state": "5",
+        "district": "150",
+        "regionalOffice": "Demo RO - Delhi",
+        "sectorId": 11,
+        "operationalStatus": "OPERATIONAL",
+        "allocatedToId": 22,
+        "allocatedInstituteId": 1,
+        "tributary": null,
+        "status": 1,
+        "createdAt": "2026-11-11T09:07:04.080Z",
+        "updatedAt": "2026-11-11T09:07:04.080Z"
+      },
+      {
+        "id": 18,
+        "name": "Demo Completed Industry, Delhi",
+        "unitCode": "DEMO-GPI-STATE-5-SUBMITTED",
+        "state": "5",
+        "district": "150",
+        "regionalOffice": "Demo RO - Delhi",
+        "sectorId": 11,
+        "operationalStatus": "OPERATIONAL",
+        "allocatedToId": 22,
+        "allocatedInstituteId": 1,
+        "tributary": null,
+        "status": 1,
+        "createdAt": "2026-11-11T09:07:04.088Z",
+        "updatedAt": "2026-11-11T09:07:04.088Z"
+      },
+      {
+        "id": 19,
+        "name": "Demo Pending Industry, Jharkhand",
+        "unitCode": "DEMO-GPI-STATE-6-DRAFT",
+        "state": "6",
+        "district": "161",
+        "regionalOffice": "Demo RO - Jharkhand",
+        "sectorId": 11,
+        "operationalStatus": "OPERATIONAL",
+        "allocatedToId": 22,
+        "allocatedInstituteId": 1,
+        "tributary": null,
+        "status": 1,
+        "createdAt": "2026-11-11T09:07:04.098Z",
+        "updatedAt": "2026-11-11T09:07:04.098Z"
+      },
+      {
+        "id": 20,
+        "name": "Demo Completed Industry, Jharkhand",
+        "unitCode": "DEMO-GPI-STATE-6-SUBMITTED",
+        "state": "6",
+        "district": "161",
+        "regionalOffice": "Demo RO - Jharkhand",
+        "sectorId": 11,
+        "operationalStatus": "OPERATIONAL",
+        "allocatedToId": 22,
+        "allocatedInstituteId": 1,
+        "tributary": null,
+        "status": 1,
+        "createdAt": "2026-11-11T09:07:04.105Z",
+        "updatedAt": "2026-11-11T09:07:04.105Z"
+      },
+      {
+        "id": 21,
+        "name": "Demo Pending Industry, Haryana",
+        "unitCode": "DEMO-GPI-STATE-7-DRAFT",
+        "state": "7",
+        "district": "185",
+        "regionalOffice": "Demo RO - Haryana",
+        "sectorId": 11,
+        "operationalStatus": "OPERATIONAL",
+        "allocatedToId": 22,
+        "allocatedInstituteId": 1,
+        "tributary": null,
+        "status": 1,
+        "createdAt": "2026-11-11T09:07:04.115Z",
+        "updatedAt": "2026-11-11T09:07:04.115Z"
+      },
+      {
+        "id": 22,
+        "name": "Demo Completed Industry, Haryana",
+        "unitCode": "DEMO-GPI-STATE-7-SUBMITTED",
+        "state": "7",
+        "district": "185",
+        "regionalOffice": "Demo RO - Haryana",
+        "sectorId": 11,
+        "operationalStatus": "OPERATIONAL",
+        "allocatedToId": 22,
+        "allocatedInstituteId": 1,
+        "tributary": null,
+        "status": 1,
+        "createdAt": "2026-11-11T09:07:04.124Z",
+        "updatedAt": "2026-11-11T09:07:04.124Z"
+      },
+      {
+        "id": 23,
+        "name": "Demo Pending Industry, Madhya Pradesh",
+        "unitCode": "DEMO-GPI-STATE-8-DRAFT",
+        "state": "8",
+        "district": "206",
+        "regionalOffice": "Demo RO - Madhya Pradesh",
+        "sectorId": 11,
+        "operationalStatus": "OPERATIONAL",
+        "allocatedToId": 22,
+        "allocatedInstituteId": 1,
+        "tributary": null,
+        "status": 1,
+        "createdAt": "2026-11-11T09:07:04.135Z",
+        "updatedAt": "2026-11-11T09:07:04.135Z"
+      },
+      {
+        "id": 24,
+        "name": "Demo Completed Industry, Madhya Pradesh",
+        "unitCode": "DEMO-GPI-STATE-8-SUBMITTED",
+        "state": "8",
+        "district": "206",
+        "regionalOffice": "Demo RO - Madhya Pradesh",
+        "sectorId": 11,
+        "operationalStatus": "OPERATIONAL",
+        "allocatedToId": 22,
+        "allocatedInstituteId": 1,
+        "tributary": null,
+        "status": 1,
+        "createdAt": "2026-11-11T09:07:04.144Z",
+        "updatedAt": "2026-11-11T09:07:04.144Z"
+      }
+    ],
+    "fieldInspection": [
+      {
+        "id": 1,
+        "unitCode": "DEMO-GPI-INSTITUTE-001",
+        "inspectorId": 22,
+        "instituteId": 1,
+        "status": "SUBMITTED",
+        "version": 2,
+        "inspectionDate": "2026-11-05T05:30:00.000Z",
+        "unitStatus": "FUNCTIONAL",
+        "etpStatus": "FUNCTIONAL",
+        "productionUnit": "TPD",
+        "productionUnitOther": null,
+        "productionValue": "12.5000",
+        "bypassObserved": 0,
+        "bypassDetails": null,
+        "specificObservation": "ETP operating during the visit.",
+        "latitude": "28.65512700",
+        "longitude": "77.29449600",
+        "gpsAccuracyMeters": 15,
+        "locationCapturedAt": "2026-11-05T05:29:00.000Z",
+        "submittedAt": "2026-11-05T05:29:00.000Z",
+        "sourceSystem": "MOBILE",
+        "legacyTable": null,
+        "legacyId": null,
+        "legacyPayload": null,
+        "createdAt": "2026-11-10T10:16:15.234Z",
+        "updatedAt": "2026-11-10T10:18:44.055Z"
+      },
+      {
+        "id": 3,
+        "unitCode": "DEMO-GPI-STATE-1-DRAFT",
+        "inspectorId": 22,
+        "instituteId": 1,
+        "status": "DRAFT",
+        "version": 1,
+        "inspectionDate": null,
+        "unitStatus": null,
+        "etpStatus": null,
+        "productionUnit": null,
+        "productionUnitOther": null,
+        "productionValue": null,
+        "bypassObserved": null,
+        "bypassDetails": null,
+        "specificObservation": null,
+        "latitude": null,
+        "longitude": null,
+        "gpsAccuracyMeters": null,
+        "locationCapturedAt": null,
+        "submittedAt": null,
+        "sourceSystem": "DEMO_SEED",
+        "legacyTable": null,
+        "legacyId": null,
+        "legacyPayload": null,
+        "createdAt": "2026-11-11T09:07:04.025Z",
+        "updatedAt": "2026-11-11T09:07:04.025Z"
+      },
+      {
+        "id": 4,
+        "unitCode": "DEMO-GPI-STATE-1-SUBMITTED",
+        "inspectorId": 22,
+        "instituteId": 1,
+        "status": "SUBMITTED",
+        "version": 1,
+        "inspectionDate": "2026-11-11T09:07:04.034Z",
+        "unitStatus": null,
+        "etpStatus": null,
+        "productionUnit": null,
+        "productionUnitOther": null,
+        "productionValue": null,
+        "bypassObserved": null,
+        "bypassDetails": null,
+        "specificObservation": null,
+        "latitude": null,
+        "longitude": null,
+        "gpsAccuracyMeters": null,
+        "locationCapturedAt": null,
+        "submittedAt": "2026-11-11T09:07:04.034Z",
+        "sourceSystem": "DEMO_SEED",
+        "legacyTable": null,
+        "legacyId": null,
+        "legacyPayload": null,
+        "createdAt": "2026-11-11T09:07:04.039Z",
+        "updatedAt": "2026-11-11T09:07:04.039Z"
+      },
+      {
+        "id": 5,
+        "unitCode": "DEMO-GPI-STATE-2-DRAFT",
+        "inspectorId": 22,
+        "instituteId": 1,
+        "status": "DRAFT",
+        "version": 1,
+        "inspectionDate": null,
+        "unitStatus": null,
+        "etpStatus": null,
+        "productionUnit": null,
+        "productionUnitOther": null,
+        "productionValue": null,
+        "bypassObserved": null,
+        "bypassDetails": null,
+        "specificObservation": null,
+        "latitude": null,
+        "longitude": null,
+        "gpsAccuracyMeters": null,
+        "locationCapturedAt": null,
+        "submittedAt": null,
+        "sourceSystem": "DEMO_SEED",
+        "legacyTable": null,
+        "legacyId": null,
+        "legacyPayload": null,
+        "createdAt": "2026-11-11T09:07:04.045Z",
+        "updatedAt": "2026-11-11T09:07:04.045Z"
+      },
+      {
+        "id": 6,
+        "unitCode": "DEMO-GPI-STATE-2-SUBMITTED",
+        "inspectorId": 22,
+        "instituteId": 1,
+        "status": "SUBMITTED",
+        "version": 1,
+        "inspectionDate": "2026-11-11T09:07:04.051Z",
+        "unitStatus": null,
+        "etpStatus": null,
+        "productionUnit": null,
+        "productionUnitOther": null,
+        "productionValue": null,
+        "bypassObserved": null,
+        "bypassDetails": null,
+        "specificObservation": null,
+        "latitude": null,
+        "longitude": null,
+        "gpsAccuracyMeters": null,
+        "locationCapturedAt": null,
+        "submittedAt": "2026-11-11T09:07:04.051Z",
+        "sourceSystem": "DEMO_SEED",
+        "legacyTable": null,
+        "legacyId": null,
+        "legacyPayload": null,
+        "createdAt": "2026-11-11T09:07:04.053Z",
+        "updatedAt": "2026-11-11T09:07:04.053Z"
+      },
+      {
+        "id": 7,
+        "unitCode": "DEMO-GPI-STATE-3-DRAFT",
+        "inspectorId": 22,
+        "instituteId": 1,
+        "status": "DRAFT",
+        "version": 1,
+        "inspectionDate": null,
+        "unitStatus": null,
+        "etpStatus": null,
+        "productionUnit": null,
+        "productionUnitOther": null,
+        "productionValue": null,
+        "bypassObserved": null,
+        "bypassDetails": null,
+        "specificObservation": null,
+        "latitude": null,
+        "longitude": null,
+        "gpsAccuracyMeters": null,
+        "locationCapturedAt": null,
+        "submittedAt": null,
+        "sourceSystem": "DEMO_SEED",
+        "legacyTable": null,
+        "legacyId": null,
+        "legacyPayload": null,
+        "createdAt": "2026-11-11T09:07:04.059Z",
+        "updatedAt": "2026-11-11T09:07:04.059Z"
+      },
+      {
+        "id": 8,
+        "unitCode": "DEMO-GPI-STATE-3-SUBMITTED",
+        "inspectorId": 22,
+        "instituteId": 1,
+        "status": "SUBMITTED",
+        "version": 1,
+        "inspectionDate": "2026-11-11T09:07:04.063Z",
+        "unitStatus": null,
+        "etpStatus": null,
+        "productionUnit": null,
+        "productionUnitOther": null,
+        "productionValue": null,
+        "bypassObserved": null,
+        "bypassDetails": null,
+        "specificObservation": null,
+        "latitude": null,
+        "longitude": null,
+        "gpsAccuracyMeters": null,
+        "locationCapturedAt": null,
+        "submittedAt": "2026-11-11T09:07:04.063Z",
+        "sourceSystem": "DEMO_SEED",
+        "legacyTable": null,
+        "legacyId": null,
+        "legacyPayload": null,
+        "createdAt": "2026-11-11T09:07:04.065Z",
+        "updatedAt": "2026-11-11T09:07:04.065Z"
+      },
+      {
+        "id": 9,
+        "unitCode": "DEMO-GPI-STATE-4-DRAFT",
+        "inspectorId": 22,
+        "instituteId": 1,
+        "status": "DRAFT",
+        "version": 1,
+        "inspectionDate": null,
+        "unitStatus": null,
+        "etpStatus": null,
+        "productionUnit": null,
+        "productionUnitOther": null,
+        "productionValue": null,
+        "bypassObserved": null,
+        "bypassDetails": null,
+        "specificObservation": null,
+        "latitude": null,
+        "longitude": null,
+        "gpsAccuracyMeters": null,
+        "locationCapturedAt": null,
+        "submittedAt": null,
+        "sourceSystem": "DEMO_SEED",
+        "legacyTable": null,
+        "legacyId": null,
+        "legacyPayload": null,
+        "createdAt": "2026-11-11T09:07:04.071Z",
+        "updatedAt": "2026-11-11T09:07:04.071Z"
+      },
+      {
+        "id": 10,
+        "unitCode": "DEMO-GPI-STATE-4-SUBMITTED",
+        "inspectorId": 22,
+        "instituteId": 1,
+        "status": "SUBMITTED",
+        "version": 1,
+        "inspectionDate": "2026-11-11T09:07:04.075Z",
+        "unitStatus": null,
+        "etpStatus": null,
+        "productionUnit": null,
+        "productionUnitOther": null,
+        "productionValue": null,
+        "bypassObserved": null,
+        "bypassDetails": null,
+        "specificObservation": null,
+        "latitude": null,
+        "longitude": null,
+        "gpsAccuracyMeters": null,
+        "locationCapturedAt": null,
+        "submittedAt": "2026-11-11T09:07:04.075Z",
+        "sourceSystem": "DEMO_SEED",
+        "legacyTable": null,
+        "legacyId": null,
+        "legacyPayload": null,
+        "createdAt": "2026-11-11T09:07:04.077Z",
+        "updatedAt": "2026-11-11T09:07:04.077Z"
+      },
+      {
+        "id": 11,
+        "unitCode": "DEMO-GPI-STATE-5-DRAFT",
+        "inspectorId": 22,
+        "instituteId": 1,
+        "status": "DRAFT",
+        "version": 1,
+        "inspectionDate": null,
+        "unitStatus": null,
+        "etpStatus": null,
+        "productionUnit": null,
+        "productionUnitOther": null,
+        "productionValue": null,
+        "bypassObserved": null,
+        "bypassDetails": null,
+        "specificObservation": null,
+        "latitude": null,
+        "longitude": null,
+        "gpsAccuracyMeters": null,
+        "locationCapturedAt": null,
+        "submittedAt": null,
+        "sourceSystem": "DEMO_SEED",
+        "legacyTable": null,
+        "legacyId": null,
+        "legacyPayload": null,
+        "createdAt": "2026-11-11T09:07:04.085Z",
+        "updatedAt": "2026-11-11T09:07:04.085Z"
+      },
+      {
+        "id": 12,
+        "unitCode": "DEMO-GPI-STATE-5-SUBMITTED",
+        "inspectorId": 22,
+        "instituteId": 1,
+        "status": "SUBMITTED",
+        "version": 1,
+        "inspectionDate": "2026-11-11T09:07:04.093Z",
+        "unitStatus": null,
+        "etpStatus": null,
+        "productionUnit": null,
+        "productionUnitOther": null,
+        "productionValue": null,
+        "bypassObserved": null,
+        "bypassDetails": null,
+        "specificObservation": null,
+        "latitude": null,
+        "longitude": null,
+        "gpsAccuracyMeters": null,
+        "locationCapturedAt": null,
+        "submittedAt": "2026-11-11T09:07:04.093Z",
+        "sourceSystem": "DEMO_SEED",
+        "legacyTable": null,
+        "legacyId": null,
+        "legacyPayload": null,
+        "createdAt": "2026-11-11T09:07:04.095Z",
+        "updatedAt": "2026-11-11T09:07:04.095Z"
+      },
+      {
+        "id": 13,
+        "unitCode": "DEMO-GPI-STATE-6-DRAFT",
+        "inspectorId": 22,
+        "instituteId": 1,
+        "status": "DRAFT",
+        "version": 1,
+        "inspectionDate": null,
+        "unitStatus": null,
+        "etpStatus": null,
+        "productionUnit": null,
+        "productionUnitOther": null,
+        "productionValue": null,
+        "bypassObserved": null,
+        "bypassDetails": null,
+        "specificObservation": null,
+        "latitude": null,
+        "longitude": null,
+        "gpsAccuracyMeters": null,
+        "locationCapturedAt": null,
+        "submittedAt": null,
+        "sourceSystem": "DEMO_SEED",
+        "legacyTable": null,
+        "legacyId": null,
+        "legacyPayload": null,
+        "createdAt": "2026-11-11T09:07:04.103Z",
+        "updatedAt": "2026-11-11T09:07:04.103Z"
+      },
+      {
+        "id": 14,
+        "unitCode": "DEMO-GPI-STATE-6-SUBMITTED",
+        "inspectorId": 22,
+        "instituteId": 1,
+        "status": "SUBMITTED",
+        "version": 1,
+        "inspectionDate": "2026-11-11T09:07:04.110Z",
+        "unitStatus": null,
+        "etpStatus": null,
+        "productionUnit": null,
+        "productionUnitOther": null,
+        "productionValue": null,
+        "bypassObserved": null,
+        "bypassDetails": null,
+        "specificObservation": null,
+        "latitude": null,
+        "longitude": null,
+        "gpsAccuracyMeters": null,
+        "locationCapturedAt": null,
+        "submittedAt": "2026-11-11T09:07:04.110Z",
+        "sourceSystem": "DEMO_SEED",
+        "legacyTable": null,
+        "legacyId": null,
+        "legacyPayload": null,
+        "createdAt": "2026-11-11T09:07:04.112Z",
+        "updatedAt": "2026-11-11T09:07:04.112Z"
+      },
+      {
+        "id": 15,
+        "unitCode": "DEMO-GPI-STATE-7-DRAFT",
+        "inspectorId": 22,
+        "instituteId": 1,
+        "status": "DRAFT",
+        "version": 1,
+        "inspectionDate": null,
+        "unitStatus": null,
+        "etpStatus": null,
+        "productionUnit": null,
+        "productionUnitOther": null,
+        "productionValue": null,
+        "bypassObserved": null,
+        "bypassDetails": null,
+        "specificObservation": null,
+        "latitude": null,
+        "longitude": null,
+        "gpsAccuracyMeters": null,
+        "locationCapturedAt": null,
+        "submittedAt": null,
+        "sourceSystem": "DEMO_SEED",
+        "legacyTable": null,
+        "legacyId": null,
+        "legacyPayload": null,
+        "createdAt": "2026-11-11T09:07:04.121Z",
+        "updatedAt": "2026-11-11T09:07:04.121Z"
+      },
+      {
+        "id": 16,
+        "unitCode": "DEMO-GPI-STATE-7-SUBMITTED",
+        "inspectorId": 22,
+        "instituteId": 1,
+        "status": "SUBMITTED",
+        "version": 1,
+        "inspectionDate": "2026-11-11T09:07:04.128Z",
+        "unitStatus": null,
+        "etpStatus": null,
+        "productionUnit": null,
+        "productionUnitOther": null,
+        "productionValue": null,
+        "bypassObserved": null,
+        "bypassDetails": null,
+        "specificObservation": null,
+        "latitude": null,
+        "longitude": null,
+        "gpsAccuracyMeters": null,
+        "locationCapturedAt": null,
+        "submittedAt": "2026-11-11T09:07:04.128Z",
+        "sourceSystem": "DEMO_SEED",
+        "legacyTable": null,
+        "legacyId": null,
+        "legacyPayload": null,
+        "createdAt": "2026-11-11T09:07:04.130Z",
+        "updatedAt": "2026-11-11T09:07:04.130Z"
+      },
+      {
+        "id": 17,
+        "unitCode": "DEMO-GPI-STATE-8-DRAFT",
+        "inspectorId": 22,
+        "instituteId": 1,
+        "status": "DRAFT",
+        "version": 1,
+        "inspectionDate": null,
+        "unitStatus": null,
+        "etpStatus": null,
+        "productionUnit": null,
+        "productionUnitOther": null,
+        "productionValue": null,
+        "bypassObserved": null,
+        "bypassDetails": null,
+        "specificObservation": null,
+        "latitude": null,
+        "longitude": null,
+        "gpsAccuracyMeters": null,
+        "locationCapturedAt": null,
+        "submittedAt": null,
+        "sourceSystem": "DEMO_SEED",
+        "legacyTable": null,
+        "legacyId": null,
+        "legacyPayload": null,
+        "createdAt": "2026-11-11T09:07:04.140Z",
+        "updatedAt": "2026-11-11T09:07:04.140Z"
+      },
+      {
+        "id": 18,
+        "unitCode": "DEMO-GPI-STATE-8-SUBMITTED",
+        "inspectorId": 22,
+        "instituteId": 1,
+        "status": "SUBMITTED",
+        "version": 1,
+        "inspectionDate": "2026-11-11T09:07:04.148Z",
+        "unitStatus": null,
+        "etpStatus": null,
+        "productionUnit": null,
+        "productionUnitOther": null,
+        "productionValue": null,
+        "bypassObserved": null,
+        "bypassDetails": null,
+        "specificObservation": null,
+        "latitude": null,
+        "longitude": null,
+        "gpsAccuracyMeters": null,
+        "locationCapturedAt": null,
+        "submittedAt": "2026-11-11T09:07:04.148Z",
+        "sourceSystem": "DEMO_SEED",
+        "legacyTable": null,
+        "legacyId": null,
+        "legacyPayload": null,
+        "createdAt": "2026-11-11T09:07:04.151Z",
+        "updatedAt": "2026-11-11T09:07:04.151Z"
+      }
+    ],
+    "inspectionPhoto": [
+      {
+        "id": 1,
+        "inspectionId": 1,
+        "storageKey": "aa581a27-fabd-4e5f-839b-0c2a8a04d389.jpg",
+        "mimeType": "image/jpeg",
+        "size": 180242,
+        "createdAt": "2026-11-10T10:18:44.088Z"
+      }
+    ]
+  }
+}

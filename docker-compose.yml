@@ -1,0 +1,76 @@
+x-express: &express
+  build: .
+  image: gpi-new-backend
+  env_file:
+    - "${GPI_ENV_FILE:-.env}"
+  environment:
+    PORT: "4000"
+    AUTH_OTP_MODE: "${GPI_DOCKER_OTP_MODE:-production}"
+    REDIS_HOST: redis
+    REDIS_PORT: "6379"
+    REDIS_PASSWORD: "${REDIS_PASSWORD:-}"
+    INSPECTION_UPLOAD_DIR: /app/uploads/mobile/inspections
+    BYPASS_MEDIA_UPLOAD_DIR: /app/uploads/mobile/bypassMedia
+    COOPRATIONAL_MEDIA_UPLOAD_DIR: /app/uploads/mobile/cooprationalMedia
+    USER_PROFILE_UPLOAD_DIR: /app/uploads/profile
+  extra_hosts:
+    - "host.docker.internal:host-gateway"
+
+services:
+  redis:
+    container_name: "${GPI_REDIS_CONTAINER_NAME:-gpi-redis}"
+    image: redis:7-alpine
+    environment:
+      REDIS_PASSWORD: "${REDIS_PASSWORD:-}"
+    command:
+      - sh
+      - -ec
+      - |
+        if [ -n "$$REDIS_PASSWORD" ]; then
+          exec redis-server --appendonly yes --requirepass "$$REDIS_PASSWORD"
+        fi
+        exec redis-server --appendonly yes
+    healthcheck:
+      test: ["CMD-SHELL", 'test "$$(REDISCLI_AUTH="$$REDIS_PASSWORD" redis-cli ping)" = PONG']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    volumes:
+      - redis-data:/data
+    restart: unless-stopped
+
+  node-express:
+    <<: *express
+    container_name: "${GPI_CONTAINER_NAME:-gpi-backend-nest}"
+    init: true
+    depends_on:
+      - redis
+    ports:
+      - "${GPI_HTTP_PORT:-86}:4000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4000/api/').then(response => { if (!response.ok) process.exitCode = 1; }).catch(() => { process.exitCode = 1; })"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 15s
+    volumes:
+      - ./uploads:/app/uploads
+      - app-logs:/app/logs
+    restart: unless-stopped
+
+  snapshot-seed:
+    <<: *express
+    profiles: [tools]
+    entrypoint: ["node", "database/seed-uat-snapshot.js"]
+    command: []
+    volumes:
+      - type: bind
+        source: ./database/uat-snapshot.json
+        target: /app/database/uat-snapshot.json
+        read_only: true
+        bind:
+          create_host_path: false
+
+volumes:
+  redis-data:
+  app-logs:

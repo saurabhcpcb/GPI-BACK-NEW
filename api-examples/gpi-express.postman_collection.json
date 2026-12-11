@@ -1,0 +1,1995 @@
+{
+  "info": {
+    "name": "GPI Express Backend — All APIs",
+    "description": "All 58 compatible Express routes. Configure credentials, IDs and actual field values before running. Set the current version for edits.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "type": "string",
+        "value": "{{access_token}}"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000/api"
+    },
+    {
+      "key": "access_token",
+      "value": ""
+    },
+    {
+      "key": "refresh_token",
+      "value": ""
+    },
+    {
+      "key": "email",
+      "value": ""
+    },
+    {
+      "key": "password",
+      "value": ""
+    },
+    {
+      "key": "captcha_id",
+      "value": ""
+    },
+    {
+      "key": "captcha_code",
+      "value": ""
+    },
+    {
+      "key": "otp",
+      "value": "123456"
+    },
+    {
+      "key": "id",
+      "value": "1"
+    },
+    {
+      "key": "industry_id",
+      "value": "1"
+    },
+    {
+      "key": "sector_id",
+      "value": "1"
+    },
+    {
+      "key": "user_role_id",
+      "value": "1"
+    },
+    {
+      "key": "inspection_id",
+      "value": "1"
+    },
+    {
+      "key": "photo_id",
+      "value": "1"
+    },
+    {
+      "key": "unit_code",
+      "value": ""
+    },
+    {
+      "key": "version",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Root",
+      "item": [
+        {
+          "name": "GET /api/",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.headers.get(\"Content-Type\")?.includes(\"json\")) {",
+                  "  const data = pm.response.json().data;",
+                  "  if (data?.access_token) pm.collectionVariables.set(\"access_token\", data.access_token);",
+                  "  if (data?.refresh_token) pm.collectionVariables.set(\"refresh_token\", data.refresh_token);",
+                  "  if (data?.captcha_id) { pm.collectionVariables.set(\"captcha_id\", data.captcha_id); pm.collectionVariables.set(\"captcha_code\", data.captcha); }",
+                  "  if (data?.version) pm.collectionVariables.set(\"version\", String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "auth",
+      "item": [
+        {
+          "name": "POST /api/auth/login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/auth/login",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\",\n  \"captchaId\": \"{{captcha_id}}\",\n  \"captchaCode\": \"{{captcha_code}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.headers.get(\"Content-Type\")?.includes(\"json\")) {",
+                  "  const data = pm.response.json().data;",
+                  "  if (data?.access_token) pm.collectionVariables.set(\"access_token\", data.access_token);",
+                  "  if (data?.refresh_token) pm.collectionVariables.set(\"refresh_token\", data.refresh_token);",
+                  "  if (data?.captcha_id) { pm.collectionVariables.set(\"captcha_id\", data.captcha_id); pm.collectionVariables.set(\"captcha_code\", data.captcha); }",
+                  "  if (data?.version) pm.collectionVariables.set(\"version\", String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/auth/verify-otp",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/auth/verify-otp",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"otp\": \"{{otp}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.headers.get(\"Content-Type\")?.includes(\"json\")) {",
+                  "  const data = pm.response.json().data;",
+                  "  if (data?.access_token) pm.collectionVariables.set(\"access_token\", data.access_token);",
+                  "  if (data?.refresh_token) pm.collectionVariables.set(\"refresh_token\", data.refresh_token);",
+                  "  if (data?.captcha_id) { pm.collectionVariables.set(\"captcha_id\", data.captcha_id); pm.collectionVariables.set(\"captcha_code\", data.captcha); }",
+                  "  if (data?.version) pm.collectionVariables.set(\"version\", String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/auth/resend-otp",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/auth/resend-otp",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.headers.get(\"Content-Type\")?.includes(\"json\")) {",
+                  "  const data = pm.response.json().data;",
+                  "  if (data?.access_token) pm.collectionVariables.set(\"access_token\", data.access_token);",
+                  "  if (data?.refresh_token) pm.collectionVariables.set(\"refresh_token\", data.refresh_token);",
+                  "  if (data?.captcha_id) { pm.collectionVariables.set(\"captcha_id\", data.captcha_id); pm.collectionVariables.set(\"captcha_code\", data.captcha); }",
+                  "  if (data?.version) pm.collectionVariables.set(\"version\", String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/auth/refresh",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/auth/refresh",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"{{refresh_token}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.headers.get(\"Content-Type\")?.includes(\"json\")) {",
+                  "  const data = pm.response.json().data;",
+                  "  if (data?.access_token) pm.collectionVariables.set(\"access_token\", data.access_token);",
+                  "  if (data?.refresh_token) pm.collectionVariables.set(\"refresh_token\", data.refresh_token);",
+                  "  if (data?.captcha_id) { pm.collectionVariables.set(\"captcha_id\", data.captcha_id); pm.collectionVariables.set(\"captcha_code\", data.captcha); }",
+                  "  if (data?.version) pm.collectionVariables.set(\"version\", String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/auth/logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/auth/logout",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"{{refresh_token}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.headers.get(\"Content-Type\")?.includes(\"json\")) {",
+                  "  const data = pm.response.json().data;",
+                  "  if (data?.access_token) pm.collectionVariables.set(\"access_token\", data.access_token);",
+                  "  if (data?.refresh_token) pm.collectionVariables.set(\"refresh_token\", data.refresh_token);",
+                  "  if (data?.captcha_id) { pm.collectionVariables.set(\"captcha_id\", data.captcha_id); pm.collectionVariables.set(\"captcha_code\", data.captcha); }",
+                  "  if (data?.version) pm.collectionVariables.set(\"version\", String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/auth/profile",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/auth/profile"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.headers.get(\"Content-Type\")?.includes(\"json\")) {",
+                  "  const data = pm.response.json().data;",
+                  "  if (data?.access_token) pm.collectionVariables.set(\"access_token\", data.access_token);",
+                  "  if (data?.refresh_token) pm.collectionVariables.set(\"refresh_token\", data.refresh_token);",
+                  "  if (data?.captcha_id) { pm.collectionVariables.set(\"captcha_id\", data.captcha_id); pm.collectionVariables.set(\"captcha_code\", data.captcha); }",
+                  "  if (data?.version) pm.collectionVariables.set(\"version\", String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/auth/captcha",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/auth/captcha",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.headers.get(\"Content-Type\")?.includes(\"json\")) {",
+                  "  const data = pm.response.json().data;",
+                  "  if (data?.access_token) pm.collectionVariables.set(\"access_token\", data.access_token);",
+                  "  if (data?.refresh_token) pm.collectionVariables.set(\"refresh_token\", data.refresh_token);",
+                  "  if (data?.captcha_id) { pm.collectionVariables.set(\"captcha_id\", data.captcha_id); pm.collectionVariables.set(\"captcha_code\", data.captcha); }",
+                  "  if (data?.version) pm.collectionVariables.set(\"version\", String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "industries",
+      "item": [
+        {
+          "name": "POST /api/industries",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/industries",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\",\n  \"unitCode\": \"{{unit_code}}\",\n  \"state\": \"\",\n  \"district\": \"\",\n  \"regionalOffice\": \"\",\n  \"sectorId\": {{sector_id}},\n  \"operationalStatus\": \"Operational\",\n  \"tributary\": \"\",\n  \"status\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.headers.get(\"Content-Type\")?.includes(\"json\")) {",
+                  "  const data = pm.response.json().data;",
+                  "  if (data?.access_token) pm.collectionVariables.set(\"access_token\", data.access_token);",
+                  "  if (data?.refresh_token) pm.collectionVariables.set(\"refresh_token\", data.refresh_token);",
+                  "  if (data?.captcha_id) { pm.collectionVariables.set(\"captcha_id\", data.captcha_id); pm.collectionVariables.set(\"captcha_code\", data.captcha); }",
+                  "  if (data?.version) pm.collectionVariables.set(\"version\", String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/industries",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/industries"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.headers.get(\"Content-Type\")?.includes(\"json\")) {",
+                  "  const data = pm.response.json().data;",
+                  "  if (data?.access_token) pm.collectionVariables.set(\"access_token\", data.access_token);",
+                  "  if (data?.refresh_token) pm.collectionVariables.set(\"refresh_token\", data.refresh_token);",
+                  "  if (data?.captcha_id) { pm.collectionVariables.set(\"captcha_id\", data.captcha_id); pm.collectionVariables.set(\"captcha_code\", data.captcha); }",
+                  "  if (data?.version) pm.collectionVariables.set(\"version\", String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/industries/:id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/industries/{{id}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.headers.get(\"Content-Type\")?.includes(\"json\")) {",
+                  "  const data = pm.response.json().data;",
+                  "  if (data?.access_token) pm.collectionVariables.set(\"access_token\", data.access_token);",
+                  "  if (data?.refresh_token) pm.collectionVariables.set(\"refresh_token\", data.refresh_token);",
+                  "  if (data?.captcha_id) { pm.collectionVariables.set(\"captcha_id\", data.captcha_id); pm.collectionVariables.set(\"captcha_code\", data.captcha); }",
+                  "  if (data?.version) pm.collectionVariables.set(\"version\", String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT /api/industries/:id",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/industries/{{id}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\",\n  \"unitCode\": \"{{unit_code}}\",\n  \"state\": \"\",\n  \"district\": \"\",\n  \"regionalOffice\": \"\",\n  \"sectorId\": {{sector_id}},\n  \"operationalStatus\": \"Operational\",\n  \"tributary\": \"\",\n  \"status\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.headers.get(\"Content-Type\")?.includes(\"json\")) {",
+                  "  const data = pm.response.json().data;",
+                  "  if (data?.access_token) pm.collectionVariables.set(\"access_token\", data.access_token);",
+                  "  if (data?.refresh_token) pm.collectionVariables.set(\"refresh_token\", data.refresh_token);",
+                  "  if (data?.captcha_id) { pm.collectionVariables.set(\"captcha_id\", data.captcha_id); pm.collectionVariables.set(\"captcha_code\", data.captcha); }",
+                  "  if (data?.version) pm.collectionVariables.set(\"version\", String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PATCH /api/industries/:id/status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/industries/{{id}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.headers.get(\"Content-Type\")?.includes(\"json\")) {",
+                  "  const data = pm.response.json().data;",
+                  "  if (data?.access_token) pm.collectionVariables.set(\"access_token\", data.access_token);",
+                  "  if (data?.refresh_token) pm.collectionVariables.set(\"refresh_token\", data.refresh_token);",
+                  "  if (data?.captcha_id) { pm.collectionVariables.set(\"captcha_id\", data.captcha_id); pm.collectionVariables.set(\"captcha_code\", data.captcha); }",
+                  "  if (data?.version) pm.collectionVariables.set(\"version\", String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE /api/industries/:id",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/industries/{{id}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\",\n  \"unitCode\": \"{{unit_code}}\",\n  \"state\": \"\",\n  \"district\": \"\",\n  \"regionalOffice\": \"\",\n  \"sectorId\": {{sector_id}},\n  \"operationalStatus\": \"Operational\",\n  \"tributary\": \"\",\n  \"status\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.headers.get(\"Content-Type\")?.includes(\"json\")) {",
+                  "  const data = pm.response.json().data;",
+                  "  if (data?.access_token) pm.collectionVariables.set(\"access_token\", data.access_token);",
+                  "  if (data?.refresh_token) pm.collectionVariables.set(\"refresh_token\", data.refresh_token);",
+                  "  if (data?.captcha_id) { pm.collectionVariables.set(\"captcha_id\", data.captcha_id); pm.collectionVariables.set(\"captcha_code\", data.captcha); }",
+                  "  if (data?.version) pm.collectionVariables.set(\"version\", String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "mobile",
+      "item": [
+        {
+          "name": "GET /api/mobile/inspections/assigned-industries",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/mobile/inspections/assigned-industries"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.headers.get(\"Content-Type\")?.includes(\"json\")) {",
+                  "  const data = pm.response.json().data;",
+                  "  if (data?.access_token) pm.collectionVariables.set(\"access_token\", data.access_token);",
+                  "  if (data?.refresh_token) pm.collectionVariables.set(\"refresh_token\", data.refresh_token);",
+                  "  if (data?.captcha_id) { pm.collectionVariables.set(\"captcha_id\", data.captcha_id); pm.collectionVariables.set(\"captcha_code\", data.captcha); }",
+                  "  if (data?.version) pm.collectionVariables.set(\"version\", String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/mobile/inspections",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/mobile/inspections",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"unit_code\": \"{{unit_code}}\",\n  \"inspection_date\": \"2026-11-19\",\n  \"unit_status\": \"FUNCTIONAL\",\n  \"etp_status\": \"FUNCTIONAL\",\n  \"production_unit\": \"TPD\",\n  \"production_value\": 0,\n  \"bypass_observed\": false,\n  \"latitude\": 26.54,\n  \"longitude\": 80.31,\n  \"gps_accuracy_meters\": 5,\n  \"location_captured_at\": \"2026-11-19T00:00:00.000Z\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.headers.get(\"Content-Type\")?.includes(\"json\")) {",
+                  "  const data = pm.response.json().data;",
+                  "  if (data?.access_token) pm.collectionVariables.set(\"access_token\", data.access_token);",
+                  "  if (data?.refresh_token) pm.collectionVariables.set(\"refresh_token\", data.refresh_token);",
+                  "  if (data?.captcha_id) { pm.collectionVariables.set(\"captcha_id\", data.captcha_id); pm.collectionVariables.set(\"captcha_code\", data.captcha); }",
+                  "  if (data?.version) pm.collectionVariables.set(\"version\", String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/mobile/inspections",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/mobile/inspections"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.headers.get(\"Content-Type\")?.includes(\"json\")) {",
+                  "  const data = pm.response.json().data;",
+                  "  if (data?.access_token) pm.collectionVariables.set(\"access_token\", data.access_token);",
+                  "  if (data?.refresh_token) pm.collectionVariables.set(\"refresh_token\", data.refresh_token);",
+                  "  if (data?.captcha_id) { pm.collectionVariables.set(\"captcha_id\", data.captcha_id); pm.collectionVariables.set(\"captcha_code\", data.captcha); }",
+                  "  if (data?.version) pm.collectionVariables.set(\"version\", String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/mobile/inspections/:id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/mobile/inspections/{{inspection_id}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.headers.get(\"Content-Type\")?.includes(\"json\")) {",
+                  "  const data = pm.response.json().data;",
+                  "  if (data?.access_token) pm.collectionVariables.set(\"access_token\", data.access_token);",
+                  "  if (data?.refresh_token) pm.collectionVariables.set(\"refresh_token\", data.refresh_token);",
+                  "  if (data?.captcha_id) { pm.collectionVariables.set(\"captcha_id\", data.captcha_id); pm.collectionVariables.set(\"captcha_code\", data.captcha); }",
+                  "  if (data?.version) pm.collectionVariables.set(\"version\", String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PATCH /api/mobile/inspections/:id",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/mobile/inspections/{{inspection_id}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"version\": {{version}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.headers.get(\"Content-Type\")?.includes(\"json\")) {",
+                  "  const data = pm.response.json().data;",
+                  "  if (data?.access_token) pm.collectionVariables.set(\"access_token\", data.access_token);",
+                  "  if (data?.refresh_token) pm.collectionVariables.set(\"refresh_token\", data.refresh_token);",
+                  "  if (data?.captcha_id) { pm.collectionVariables.set(\"captcha_id\", data.captcha_id); pm.collectionVariables.set(\"captcha_code\", data.captcha); }",
+                  "  if (data?.version) pm.collectionVariables.set(\"version\", String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/mobile/inspections/:id/submit",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/mobile/inspections/{{inspection_id}}/submit",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"version\": {{version}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.headers.get(\"Content-Type\")?.includes(\"json\")) {",
+                  "  const data = pm.response.json().data;",
+                  "  if (data?.access_token) pm.collectionVariables.set(\"access_token\", data.access_token);",
+                  "  if (data?.refresh_token) pm.collectionVariables.set(\"refresh_token\", data.refresh_token);",
+                  "  if (data?.captcha_id) { pm.collectionVariables.set(\"captcha_id\", data.captcha_id); pm.collectionVariables.set(\"captcha_code\", data.captcha); }",
+                  "  if (data?.version) pm.collectionVariables.set(\"version\", String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/mobile/inspections/:id/photos",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/mobile/inspections/{{inspection_id}}/photos",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "photo",
+                  "type": "file",
+                  "src": []
+                },
+                {
+                  "key": "photo",
+                  "type": "file",
+                  "src": []
+                },
+                {
+                  "key": "photo",
+                  "type": "file",
+                  "src": []
+                },
+                {
+                  "key": "photo",
+                  "type": "file",
+                  "src": []
+                },
+                {
+                  "key": "photo",
+                  "type": "file",
+                  "src": []
+                },
+                {
+                  "key": "bypass_media",
+                  "type": "file",
+                  "src": []
+                },
+                {
+                  "key": "bypass_media",
+                  "type": "file",
+                  "src": []
+                },
+                {
+                  "key": "cooprational_media",
+                  "type": "file",
+                  "src": []
+                },
+                {
+                  "key": "cooprational_media",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.headers.get(\"Content-Type\")?.includes(\"json\")) {",
+                  "  const data = pm.response.json().data;",
+                  "  if (data?.access_token) pm.collectionVariables.set(\"access_token\", data.access_token);",
+                  "  if (data?.refresh_token) pm.collectionVariables.set(\"refresh_token\", data.refresh_token);",
+                  "  if (data?.captcha_id) { pm.collectionVariables.set(\"captcha_id\", data.captcha_id); pm.collectionVariables.set(\"captcha_code\", data.captcha); }",
+                  "  if (data?.version) pm.collectionVariables.set(\"version\", String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/mobile/inspections/:id/photos/:photoId",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/mobile/inspections/{{inspection_id}}/photos/{{photo_id}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.headers.get(\"Content-Type\")?.includes(\"json\")) {",
+                  "  const data = pm.response.json().data;",
+                  "  if (data?.access_token) pm.collectionVariables.set(\"access_token\", data.access_token);",
+                  "  if (data?.refresh_token) pm.collectionVariables.set(\"refresh_token\", data.refresh_token);",
+                  "  if (data?.captcha_id) { pm.collectionVariables.set(\"captcha_id\", data.captcha_id); pm.collectionVariables.set(\"captcha_code\", data.captcha); }",
+                  "  if (data?.version) pm.collectionVariables.set(\"version\", String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/mobile/inspections/:id/media (all media)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/mobile/inspections/{{inspection_id}}/media",
+            "description": "Returns multipart/mixed: first a JSON manifest, followed by the inspection's media as binary parts. Requires bearer authentication."
+          }
+        }
+      ]
+    },
+    {
+      "name": "institutes",
+      "item": [
+        {
+          "name": "POST /api/institutes",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/institutes",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\",\n  \"email\": \"\",\n  \"address\": \"\",\n  \"state\": \"\",\n  \"district\": \"\",\n  \"pincode\": \"\",\n  \"status\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.headers.get(\"Content-Type\")?.includes(\"json\")) {",
+                  "  const data = pm.response.json().data;",
+                  "  if (data?.access_token) pm.collectionVariables.set(\"access_token\", data.access_token);",
+                  "  if (data?.refresh_token) pm.collectionVariables.set(\"refresh_token\", data.refresh_token);",
+                  "  if (data?.captcha_id) { pm.collectionVariables.set(\"captcha_id\", data.captcha_id); pm.collectionVariables.set(\"captcha_code\", data.captcha); }",
+                  "  if (data?.version) pm.collectionVariables.set(\"version\", String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/institutes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/institutes"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.headers.get(\"Content-Type\")?.includes(\"json\")) {",
+                  "  const data = pm.response.json().data;",
+                  "  if (data?.access_token) pm.collectionVariables.set(\"access_token\", data.access_token);",
+                  "  if (data?.refresh_token) pm.collectionVariables.set(\"refresh_token\", data.refresh_token);",
+                  "  if (data?.captcha_id) { pm.collectionVariables.set(\"captcha_id\", data.captcha_id); pm.collectionVariables.set(\"captcha_code\", data.captcha); }",
+                  "  if (data?.version) pm.collectionVariables.set(\"version\", String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/institutes/:id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/institutes/{{id}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.headers.get(\"Content-Type\")?.includes(\"json\")) {",
+                  "  const data = pm.response.json().data;",
+                  "  if (data?.access_token) pm.collectionVariables.set(\"access_token\", data.access_token);",
+                  "  if (data?.refresh_token) pm.collectionVariables.set(\"refresh_token\", data.refresh_token);",
+                  "  if (data?.captcha_id) { pm.collectionVariables.set(\"captcha_id\", data.captcha_id); pm.collectionVariables.set(\"captcha_code\", data.captcha); }",
+                  "  if (data?.version) pm.collectionVariables.set(\"version\", String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT /api/institutes/:id",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/institutes/{{id}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\",\n  \"email\": \"\",\n  \"address\": \"\",\n  \"state\": \"\",\n  \"district\": \"\",\n  \"pincode\": \"\",\n  \"status\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.headers.get(\"Content-Type\")?.includes(\"json\")) {",
+                  "  const data = pm.response.json().data;",
+                  "  if (data?.access_token) pm.collectionVariables.set(\"access_token\", data.access_token);",
+                  "  if (data?.refresh_token) pm.collectionVariables.set(\"refresh_token\", data.refresh_token);",
+                  "  if (data?.captcha_id) { pm.collectionVariables.set(\"captcha_id\", data.captcha_id); pm.collectionVariables.set(\"captcha_code\", data.captcha); }",
+                  "  if (data?.version) pm.collectionVariables.set(\"version\", String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PATCH /api/institutes/:id/status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/institutes/{{id}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.headers.get(\"Content-Type\")?.includes(\"json\")) {",
+                  "  const data = pm.response.json().data;",
+                  "  if (data?.access_token) pm.collectionVariables.set(\"access_token\", data.access_token);",
+                  "  if (data?.refresh_token) pm.collectionVariables.set(\"refresh_token\", data.refresh_token);",
+                  "  if (data?.captcha_id) { pm.collectionVariables.set(\"captcha_id\", data.captcha_id); pm.collectionVariables.set(\"captcha_code\", data.captcha); }",
+                  "  if (data?.version) pm.collectionVariables.set(\"version\", String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE /api/institutes/:id",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/institutes/{{id}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\",\n  \"email\": \"\",\n  \"address\": \"\",\n  \"state\": \"\",\n  \"district\": \"\",\n  \"pincode\": \"\",\n  \"status\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.headers.get(\"Content-Type\")?.includes(\"json\")) {",
+                  "  const data = pm.response.json().data;",
+                  "  if (data?.access_token) pm.collectionVariables.set(\"access_token\", data.access_token);",
+                  "  if (data?.refresh_token) pm.collectionVariables.set(\"refresh_token\", data.refresh_token);",
+                  "  if (data?.captcha_id) { pm.collectionVariables.set(\"captcha_id\", data.captcha_id); pm.collectionVariables.set(\"captcha_code\", data.captcha); }",
+                  "  if (data?.version) pm.collectionVariables.set(\"version\", String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "master-data",
+      "item": [
+        {
+          "name": "GET /api/master-data/user-roles",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/master-data/user-roles",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.headers.get(\"Content-Type\")?.includes(\"json\")) {",
+                  "  const data = pm.response.json().data;",
+                  "  if (data?.access_token) pm.collectionVariables.set(\"access_token\", data.access_token);",
+                  "  if (data?.refresh_token) pm.collectionVariables.set(\"refresh_token\", data.refresh_token);",
+                  "  if (data?.captcha_id) { pm.collectionVariables.set(\"captcha_id\", data.captcha_id); pm.collectionVariables.set(\"captcha_code\", data.captcha); }",
+                  "  if (data?.version) pm.collectionVariables.set(\"version\", String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/master-data/states",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/master-data/states",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.headers.get(\"Content-Type\")?.includes(\"json\")) {",
+                  "  const data = pm.response.json().data;",
+                  "  if (data?.access_token) pm.collectionVariables.set(\"access_token\", data.access_token);",
+                  "  if (data?.refresh_token) pm.collectionVariables.set(\"refresh_token\", data.refresh_token);",
+                  "  if (data?.captcha_id) { pm.collectionVariables.set(\"captcha_id\", data.captcha_id); pm.collectionVariables.set(\"captcha_code\", data.captcha); }",
+                  "  if (data?.version) pm.collectionVariables.set(\"version\", String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/master-data/districts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/master-data/districts",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.headers.get(\"Content-Type\")?.includes(\"json\")) {",
+                  "  const data = pm.response.json().data;",
+                  "  if (data?.access_token) pm.collectionVariables.set(\"access_token\", data.access_token);",
+                  "  if (data?.refresh_token) pm.collectionVariables.set(\"refresh_token\", data.refresh_token);",
+                  "  if (data?.captcha_id) { pm.collectionVariables.set(\"captcha_id\", data.captcha_id); pm.collectionVariables.set(\"captcha_code\", data.captcha); }",
+                  "  if (data?.version) pm.collectionVariables.set(\"version\", String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/master-data/tributaries",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/master-data/tributaries",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.headers.get(\"Content-Type\")?.includes(\"json\")) {",
+                  "  const data = pm.response.json().data;",
+                  "  if (data?.access_token) pm.collectionVariables.set(\"access_token\", data.access_token);",
+                  "  if (data?.refresh_token) pm.collectionVariables.set(\"refresh_token\", data.refresh_token);",
+                  "  if (data?.captcha_id) { pm.collectionVariables.set(\"captcha_id\", data.captcha_id); pm.collectionVariables.set(\"captcha_code\", data.captcha); }",
+                  "  if (data?.version) pm.collectionVariables.set(\"version\", String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/master-data/functional-status",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": "{{base_url}}/master-data/functional-status"
+          }
+        },
+        {
+          "name": "GET /api/master-data/etp-status",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": "{{base_url}}/master-data/etp-status"
+          }
+        },
+        {
+          "name": "GET /api/master-data/production-unit",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": "{{base_url}}/master-data/production-unit"
+          }
+        },
+        {
+          "name": "GET /api/master-data/operational-statuses",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/master-data/operational-statuses",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.headers.get(\"Content-Type\")?.includes(\"json\")) {",
+                  "  const data = pm.response.json().data;",
+                  "  if (data?.access_token) pm.collectionVariables.set(\"access_token\", data.access_token);",
+                  "  if (data?.refresh_token) pm.collectionVariables.set(\"refresh_token\", data.refresh_token);",
+                  "  if (data?.captcha_id) { pm.collectionVariables.set(\"captcha_id\", data.captcha_id); pm.collectionVariables.set(\"captcha_code\", data.captcha); }",
+                  "  if (data?.version) pm.collectionVariables.set(\"version\", String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "reports",
+      "item": [
+        {
+          "name": "GET /api/reports/inspection-industries",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/reports/inspection-industries?status=inspection_pending&page=1&limit=20&search=",
+            "description": "Lists scoped industries. Use allotted, inspected, completed, inspection_pending, or final_report_pending. Optional search matches part of the industry name or unit code."
+          }
+        },
+        {
+          "name": "GET /api/reports/inspection-counts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/reports/inspection-counts",
+            "description": "Returns scoped industry counts, including inspection_pending and final_report_pending. Until final-report submissions are tracked, industries with submitted field inspections are final-report pending."
+          }
+        },
+        {
+          "name": "GET /api/reports/inspection-summary",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/reports/inspection-summary"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.headers.get(\"Content-Type\")?.includes(\"json\")) {",
+                  "  const data = pm.response.json().data;",
+                  "  if (data?.access_token) pm.collectionVariables.set(\"access_token\", data.access_token);",
+                  "  if (data?.refresh_token) pm.collectionVariables.set(\"refresh_token\", data.refresh_token);",
+                  "  if (data?.captcha_id) { pm.collectionVariables.set(\"captcha_id\", data.captcha_id); pm.collectionVariables.set(\"captcha_code\", data.captcha); }",
+                  "  if (data?.version) pm.collectionVariables.set(\"version\", String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/reports/industries",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/reports/industries?type=state&value={{id}}&page=1&limit=20"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.headers.get(\"Content-Type\")?.includes(\"json\")) {",
+                  "  const data = pm.response.json().data;",
+                  "  if (data?.access_token) pm.collectionVariables.set(\"access_token\", data.access_token);",
+                  "  if (data?.refresh_token) pm.collectionVariables.set(\"refresh_token\", data.refresh_token);",
+                  "  if (data?.captcha_id) { pm.collectionVariables.set(\"captcha_id\", data.captcha_id); pm.collectionVariables.set(\"captcha_code\", data.captcha); }",
+                  "  if (data?.version) pm.collectionVariables.set(\"version\", String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "sectors",
+      "item": [
+        {
+          "name": "POST /api/sectors",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/sectors",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\",\n  \"status\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.headers.get(\"Content-Type\")?.includes(\"json\")) {",
+                  "  const data = pm.response.json().data;",
+                  "  if (data?.access_token) pm.collectionVariables.set(\"access_token\", data.access_token);",
+                  "  if (data?.refresh_token) pm.collectionVariables.set(\"refresh_token\", data.refresh_token);",
+                  "  if (data?.captcha_id) { pm.collectionVariables.set(\"captcha_id\", data.captcha_id); pm.collectionVariables.set(\"captcha_code\", data.captcha); }",
+                  "  if (data?.version) pm.collectionVariables.set(\"version\", String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/sectors",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/sectors"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.headers.get(\"Content-Type\")?.includes(\"json\")) {",
+                  "  const data = pm.response.json().data;",
+                  "  if (data?.access_token) pm.collectionVariables.set(\"access_token\", data.access_token);",
+                  "  if (data?.refresh_token) pm.collectionVariables.set(\"refresh_token\", data.refresh_token);",
+                  "  if (data?.captcha_id) { pm.collectionVariables.set(\"captcha_id\", data.captcha_id); pm.collectionVariables.set(\"captcha_code\", data.captcha); }",
+                  "  if (data?.version) pm.collectionVariables.set(\"version\", String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/sectors/:id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/sectors/{{id}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.headers.get(\"Content-Type\")?.includes(\"json\")) {",
+                  "  const data = pm.response.json().data;",
+                  "  if (data?.access_token) pm.collectionVariables.set(\"access_token\", data.access_token);",
+                  "  if (data?.refresh_token) pm.collectionVariables.set(\"refresh_token\", data.refresh_token);",
+                  "  if (data?.captcha_id) { pm.collectionVariables.set(\"captcha_id\", data.captcha_id); pm.collectionVariables.set(\"captcha_code\", data.captcha); }",
+                  "  if (data?.version) pm.collectionVariables.set(\"version\", String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT /api/sectors/:id",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/sectors/{{id}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\",\n  \"status\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.headers.get(\"Content-Type\")?.includes(\"json\")) {",
+                  "  const data = pm.response.json().data;",
+                  "  if (data?.access_token) pm.collectionVariables.set(\"access_token\", data.access_token);",
+                  "  if (data?.refresh_token) pm.collectionVariables.set(\"refresh_token\", data.refresh_token);",
+                  "  if (data?.captcha_id) { pm.collectionVariables.set(\"captcha_id\", data.captcha_id); pm.collectionVariables.set(\"captcha_code\", data.captcha); }",
+                  "  if (data?.version) pm.collectionVariables.set(\"version\", String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PATCH /api/sectors/:id/status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/sectors/{{id}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.headers.get(\"Content-Type\")?.includes(\"json\")) {",
+                  "  const data = pm.response.json().data;",
+                  "  if (data?.access_token) pm.collectionVariables.set(\"access_token\", data.access_token);",
+                  "  if (data?.refresh_token) pm.collectionVariables.set(\"refresh_token\", data.refresh_token);",
+                  "  if (data?.captcha_id) { pm.collectionVariables.set(\"captcha_id\", data.captcha_id); pm.collectionVariables.set(\"captcha_code\", data.captcha); }",
+                  "  if (data?.version) pm.collectionVariables.set(\"version\", String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE /api/sectors/:id",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/sectors/{{id}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\",\n  \"status\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.headers.get(\"Content-Type\")?.includes(\"json\")) {",
+                  "  const data = pm.response.json().data;",
+                  "  if (data?.access_token) pm.collectionVariables.set(\"access_token\", data.access_token);",
+                  "  if (data?.refresh_token) pm.collectionVariables.set(\"refresh_token\", data.refresh_token);",
+                  "  if (data?.captcha_id) { pm.collectionVariables.set(\"captcha_id\", data.captcha_id); pm.collectionVariables.set(\"captcha_code\", data.captcha); }",
+                  "  if (data?.version) pm.collectionVariables.set(\"version\", String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "spcbs",
+      "item": [
+        {
+          "name": "POST /api/spcbs",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/spcbs",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\",\n  \"email\": \"\",\n  \"address\": \"\",\n  \"state\": \"\",\n  \"contactNo\": \"\",\n  \"status\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.headers.get(\"Content-Type\")?.includes(\"json\")) {",
+                  "  const data = pm.response.json().data;",
+                  "  if (data?.access_token) pm.collectionVariables.set(\"access_token\", data.access_token);",
+                  "  if (data?.refresh_token) pm.collectionVariables.set(\"refresh_token\", data.refresh_token);",
+                  "  if (data?.captcha_id) { pm.collectionVariables.set(\"captcha_id\", data.captcha_id); pm.collectionVariables.set(\"captcha_code\", data.captcha); }",
+                  "  if (data?.version) pm.collectionVariables.set(\"version\", String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/spcbs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/spcbs"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.headers.get(\"Content-Type\")?.includes(\"json\")) {",
+                  "  const data = pm.response.json().data;",
+                  "  if (data?.access_token) pm.collectionVariables.set(\"access_token\", data.access_token);",
+                  "  if (data?.refresh_token) pm.collectionVariables.set(\"refresh_token\", data.refresh_token);",
+                  "  if (data?.captcha_id) { pm.collectionVariables.set(\"captcha_id\", data.captcha_id); pm.collectionVariables.set(\"captcha_code\", data.captcha); }",
+                  "  if (data?.version) pm.collectionVariables.set(\"version\", String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/spcbs/:id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/spcbs/{{id}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.headers.get(\"Content-Type\")?.includes(\"json\")) {",
+                  "  const data = pm.response.json().data;",
+                  "  if (data?.access_token) pm.collectionVariables.set(\"access_token\", data.access_token);",
+                  "  if (data?.refresh_token) pm.collectionVariables.set(\"refresh_token\", data.refresh_token);",
+                  "  if (data?.captcha_id) { pm.collectionVariables.set(\"captcha_id\", data.captcha_id); pm.collectionVariables.set(\"captcha_code\", data.captcha); }",
+                  "  if (data?.version) pm.collectionVariables.set(\"version\", String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT /api/spcbs/:id",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/spcbs/{{id}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\",\n  \"email\": \"\",\n  \"address\": \"\",\n  \"state\": \"\",\n  \"contactNo\": \"\",\n  \"status\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.headers.get(\"Content-Type\")?.includes(\"json\")) {",
+                  "  const data = pm.response.json().data;",
+                  "  if (data?.access_token) pm.collectionVariables.set(\"access_token\", data.access_token);",
+                  "  if (data?.refresh_token) pm.collectionVariables.set(\"refresh_token\", data.refresh_token);",
+                  "  if (data?.captcha_id) { pm.collectionVariables.set(\"captcha_id\", data.captcha_id); pm.collectionVariables.set(\"captcha_code\", data.captcha); }",
+                  "  if (data?.version) pm.collectionVariables.set(\"version\", String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PATCH /api/spcbs/:id/status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/spcbs/{{id}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.headers.get(\"Content-Type\")?.includes(\"json\")) {",
+                  "  const data = pm.response.json().data;",
+                  "  if (data?.access_token) pm.collectionVariables.set(\"access_token\", data.access_token);",
+                  "  if (data?.refresh_token) pm.collectionVariables.set(\"refresh_token\", data.refresh_token);",
+                  "  if (data?.captcha_id) { pm.collectionVariables.set(\"captcha_id\", data.captcha_id); pm.collectionVariables.set(\"captcha_code\", data.captcha); }",
+                  "  if (data?.version) pm.collectionVariables.set(\"version\", String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE /api/spcbs/:id",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/spcbs/{{id}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\",\n  \"email\": \"\",\n  \"address\": \"\",\n  \"state\": \"\",\n  \"contactNo\": \"\",\n  \"status\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.headers.get(\"Content-Type\")?.includes(\"json\")) {",
+                  "  const data = pm.response.json().data;",
+                  "  if (data?.access_token) pm.collectionVariables.set(\"access_token\", data.access_token);",
+                  "  if (data?.refresh_token) pm.collectionVariables.set(\"refresh_token\", data.refresh_token);",
+                  "  if (data?.captcha_id) { pm.collectionVariables.set(\"captcha_id\", data.captcha_id); pm.collectionVariables.set(\"captcha_code\", data.captcha); }",
+                  "  if (data?.version) pm.collectionVariables.set(\"version\", String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "users",
+      "item": [
+        {
+          "name": "POST /api/users/create",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/users/create",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fName\": \"\",\n  \"lName\": \"\",\n  \"designation\": \"\",\n  \"email\": \"\",\n  \"mobile\": \"\",\n  \"userRoleId\": {{user_role_id}},\n  \"password\": \"\",\n  \"confirmPassword\": \"\",\n  \"address\": \"\",\n  \"state\": \"\",\n  \"district\": \"\",\n  \"pincode\": \"\",\n  \"status\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.headers.get(\"Content-Type\")?.includes(\"json\")) {",
+                  "  const data = pm.response.json().data;",
+                  "  if (data?.access_token) pm.collectionVariables.set(\"access_token\", data.access_token);",
+                  "  if (data?.refresh_token) pm.collectionVariables.set(\"refresh_token\", data.refresh_token);",
+                  "  if (data?.captcha_id) { pm.collectionVariables.set(\"captcha_id\", data.captcha_id); pm.collectionVariables.set(\"captcha_code\", data.captcha); }",
+                  "  if (data?.version) pm.collectionVariables.set(\"version\", String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/users"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.headers.get(\"Content-Type\")?.includes(\"json\")) {",
+                  "  const data = pm.response.json().data;",
+                  "  if (data?.access_token) pm.collectionVariables.set(\"access_token\", data.access_token);",
+                  "  if (data?.refresh_token) pm.collectionVariables.set(\"refresh_token\", data.refresh_token);",
+                  "  if (data?.captcha_id) { pm.collectionVariables.set(\"captcha_id\", data.captcha_id); pm.collectionVariables.set(\"captcha_code\", data.captcha); }",
+                  "  if (data?.version) pm.collectionVariables.set(\"version\", String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/users/:id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/users/{{id}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.headers.get(\"Content-Type\")?.includes(\"json\")) {",
+                  "  const data = pm.response.json().data;",
+                  "  if (data?.access_token) pm.collectionVariables.set(\"access_token\", data.access_token);",
+                  "  if (data?.refresh_token) pm.collectionVariables.set(\"refresh_token\", data.refresh_token);",
+                  "  if (data?.captcha_id) { pm.collectionVariables.set(\"captcha_id\", data.captcha_id); pm.collectionVariables.set(\"captcha_code\", data.captcha); }",
+                  "  if (data?.version) pm.collectionVariables.set(\"version\", String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT /api/users/:id",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/users/{{id}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fName\": \"\",\n  \"lName\": \"\",\n  \"designation\": \"\",\n  \"email\": \"\",\n  \"mobile\": \"\",\n  \"userRoleId\": {{user_role_id}},\n  \"password\": \"\",\n  \"confirmPassword\": \"\",\n  \"address\": \"\",\n  \"state\": \"\",\n  \"district\": \"\",\n  \"pincode\": \"\",\n  \"status\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.headers.get(\"Content-Type\")?.includes(\"json\")) {",
+                  "  const data = pm.response.json().data;",
+                  "  if (data?.access_token) pm.collectionVariables.set(\"access_token\", data.access_token);",
+                  "  if (data?.refresh_token) pm.collectionVariables.set(\"refresh_token\", data.refresh_token);",
+                  "  if (data?.captcha_id) { pm.collectionVariables.set(\"captcha_id\", data.captcha_id); pm.collectionVariables.set(\"captcha_code\", data.captcha); }",
+                  "  if (data?.version) pm.collectionVariables.set(\"version\", String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PATCH /api/users/:id/status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/users/{{id}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.headers.get(\"Content-Type\")?.includes(\"json\")) {",
+                  "  const data = pm.response.json().data;",
+                  "  if (data?.access_token) pm.collectionVariables.set(\"access_token\", data.access_token);",
+                  "  if (data?.refresh_token) pm.collectionVariables.set(\"refresh_token\", data.refresh_token);",
+                  "  if (data?.captcha_id) { pm.collectionVariables.set(\"captcha_id\", data.captcha_id); pm.collectionVariables.set(\"captcha_code\", data.captcha); }",
+                  "  if (data?.version) pm.collectionVariables.set(\"version\", String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE /api/users/:id",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/users/{{id}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fName\": \"\",\n  \"lName\": \"\",\n  \"designation\": \"\",\n  \"email\": \"\",\n  \"mobile\": \"\",\n  \"userRoleId\": {{user_role_id}},\n  \"password\": \"\",\n  \"confirmPassword\": \"\",\n  \"address\": \"\",\n  \"state\": \"\",\n  \"district\": \"\",\n  \"pincode\": \"\",\n  \"status\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.headers.get(\"Content-Type\")?.includes(\"json\")) {",
+                  "  const data = pm.response.json().data;",
+                  "  if (data?.access_token) pm.collectionVariables.set(\"access_token\", data.access_token);",
+                  "  if (data?.refresh_token) pm.collectionVariables.set(\"refresh_token\", data.refresh_token);",
+                  "  if (data?.captcha_id) { pm.collectionVariables.set(\"captcha_id\", data.captcha_id); pm.collectionVariables.set(\"captcha_code\", data.captcha); }",
+                  "  if (data?.version) pm.collectionVariables.set(\"version\", String(data.version));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
